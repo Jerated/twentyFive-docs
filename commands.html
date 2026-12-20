@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>twentyFive — Commands &amp; Subcommands</title>
+  <meta name="description" content="Interactive command directory for twentyFive Discord bot with instant search, live prefix switcher, syntax highlighting, copyable examples, and expandable subcommands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="cmd-sidebar" aria-label="Module filter"></aside>
+
+    <main class="content">
+      <section class="hero" style="padding:28px 30px;margin-bottom:24px;">
+        <div class="eyebrow">COMMANDS // EXPLORER</div>
+        <h1 style="font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:8px;">Commands &amp; Subcommands</h1>
+        <p style="margin-bottom:16px;" id="explorer-summary">Loading live command catalog...</p>
+        <div class="search-bar-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="search-input" class="search-input" type="search" placeholder="Search commands, aliases, subcommands, or descriptions..." autocomplete="off" />
+          <span class="search-kbd">/</span>
+        </div>
+        <div class="filter-bar" style="margin-bottom:0;">
+          <div class="filter-chips" id="filter-chips">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="subs">Has Subcommands</button>
+            <button class="filter-chip" data-filter="user">User-Install</button>
+            <button class="filter-chip" data-filter="staff">Staff Only</button>
+            <button class="filter-chip" data-filter="everyone">Everyone</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="result-count" class="pill pill-cyan">0 shown</span>
+            <button class="btn" id="expand-all-btn" style="padding:6px 11px;font-size:0.78rem;">Expand All Subs</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="cmd-results" class="cmd-list"></div>
+
+      <footer class="site-footer">
+        <span id="footer-meta">twentyFive Commands Directory</span>
+        <span><a href="./index.html">← Back to Docs &amp; Modules Guide</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./assets/data.js"></script>
+  <script src="./assets/shared.js"></script>
+  <script>
+    (function () {
+      const D = window.TWENTYFIVE_DOCS;
+      const T = window.TFDocs;
+      T.renderTopbar('commands');
+
+      const params = new URLSearchParams(location.search);
+      let activeModule = params.get('module') || 'all';
+      let activeFilter = 'all';
+      let searchQuery = params.get('q') || '';
+      let expandAll = false;
+
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = searchQuery;
+
+      document.getElementById('explorer-summary').textContent =
+        `${D.stats.commands} commands · ${D.stats.subcommandTotal} subcommands · ${D.stats.slashCommands} slash commands · ${D.stats.contextMenus} right-click apps. Click any example or syntax box to copy.`;
+      document.getElementById('footer-meta').textContent = `twentyFive Docs · Updated ${D.meta.generatedAt}`;
+
+      function matchesFilter(cmd, q) {
+        if (activeFilter === 'subs' && !(cmd.subcommands && cmd.subcommands.length)) return false;
+        if (activeFilter === 'user' && !cmd.userInstall) return false;
+        if (activeFilter === 'staff' && !cmd.isStaff) return false;
+        if (activeFilter === 'everyone' && cmd.isStaff) return false;
+        if (!q) return true;
+        const hay = [
+          cmd.name,
+          cmd.moduleId,
+          cmd.moduleName,
+          cmd.description,
+          cmd.usage,
+          ...(cmd.aliases || []),
+          ...(cmd.subcommands || []).flatMap((s) => [s.name, s.description, s.usage, ...(s.aliases || [])]),
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      }
+
+      function renderSidebar(q) {
+        const sb = document.getElementById('cmd-sidebar');
+        const totalMatch = D.commands.filter((c) => matchesFilter(c, q)).length;
+        const modButtons = D.modules.map((m) => {
+          const cnt = D.commands.filter((c) => c.moduleId === m.id && matchesFilter(c, q)).length;
+          return `
+            <button class="sidebar-item${activeModule === m.id ? ' active' : ''}" data-mod="${T.escapeHtml(m.id)}">
+              <span class="sidebar-item-left"><span>${m.emoji}</span><span class="sidebar-item-label">${T.escapeHtml(m.name)}</span></span>
+              <span class="sidebar-count">${cnt}</span>
+            </button>`;
+        }).join('');
+
+        sb.innerHTML = `
+          <div class="sidebar-group">
+            <div class="sidebar-heading">Filter by Module</div>
+            <button class="sidebar-item${activeModule === 'all' ? ' active' : ''}" data-mod="all">
+              <span class="sidebar-item-left"><span>📚</span><span class="sidebar-item-label">All Commands</span></span>
+              <span class="sidebar-count">${totalMatch}</span>
+            </button>
+            <button class="sidebar-item${activeModule === '__context__' ? ' active' : ''}" data-mod="__context__">
+              <span class="sidebar-item-left"><span>🖱️</span><span class="sidebar-item-label">Context Menus</span></span>
+              <span class="sidebar-count">${D.contextMenus.length}</span>
+            </button>
+          </div>
+          <div class="sidebar-group">
+            <div class="sidebar-heading">Modules (${D.modules.length})</div>
+            ${modButtons}
+          </div>
+        `;
+
+        sb.querySelectorAll('[data-mod]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeModule = btn.dataset.mod;
+            const url = new URL(location.href);
+            if (activeModule === 'all') url.searchParams.delete('module');
+            else url.searchParams.set('module', activeModule);
+            history.replaceState(null, '', url.toString());
+            sb.classList.remove('open');
+            renderAll();
+          });
+        });
+      }
+
+      function renderCommands() {
+        const prefix = T.getPrefix();
+        const q = searchQuery.trim().toLowerCase();
+        const container = document.getElementById('cmd-results');
+
+        if (activeModule === '__context__') {
+          const apps = D.contextMenus.filter((a) => !q || `${a.name} ${a.description} ${a.type} ${a.moduleId}`.toLowerCase().includes(q));
+          document.getElementById('result-count').textContent = `${apps.length} apps`;
+          container.innerHTML = apps.map((a) => `
+            <article class="cmd-card">
+              <div class="cmd-head">
+                <div class="cmd-name">🖱️ ${T.escapeHtml(a.name)}</div>
+                <div class="pill-row">
+                  <span class="pill ${a.userInstall ? 'pill-green' : 'pill-cyan'}">${a.userInstall ? 'User-Install (Any Server/DM)' : 'Server App'}</span>
+                  <span class="pill">Right-click ${T.escapeHtml(a.type)}</span>
+                </div>
+              </div>
+              <p class="cmd-desc" style="margin-bottom:0;">${T.escapeHtml(a.description)}</p>
+            </article>
+          `).join('');
+          return;
+        }
+
+        const list = D.commands.filter((c) => {
+          if (activeModule !== 'all' && c.moduleId !== activeModule) return false;
+          return matchesFilter(c, q);
+        });
+
+        document.getElementById('result-count').textContent = `${list.length} shown`;
+
+        if (!list.length) {
+          container.innerHTML = `<div class="empty-state"><strong>No matching commands found.</strong><p style="margin-top:6px;">Try clearing your search or switching modules.</p></div>`;
+          return;
+        }
+
+        container.innerHTML = list.map((cmd) => {
+          const rawSyntax = `${prefix}${cmd.name}${cmd.normalizedUsage ? ` ${cmd.normalizedUsage}` : ''}`;
+          const hasSubs = cmd.subcommands && cmd.subcommands.length > 0;
+          const subsHtml = hasSubs ? `
+            <div class="sub-accordion${expandAll ? ' open' : ''}">
+              <button class="sub-toggle" type="button">
+                <span>${expandAll ? '▾' : '▸'}</span>
+                <span>${cmd.subcommands.length} subcommand${cmd.subcommands.length === 1 ? '' : 's'}</span>
+              </button>
+              <div class="sub-list">
+                ${cmd.subcommands.map((s) => {
+                  const subRaw = s.example ? `${prefix}${s.example}` : `${prefix}${cmd.name} ${s.name}${s.usage ? ` ${s.usage}` : ''}`;
+                  return `
+                    <div class="sub-item">
+                      <div class="sub-item-top">
+                        <code style="font-family:var(--font-mono);font-size:0.82rem;">${T.renderSyntaxHtml(prefix, cmd.name, s.usage, s.name)}</code>
+                        <button class="copy-btn" data-copy="${T.escapeHtml(subRaw)}">Copy</button>
+                      </div>
+                      <div class="sub-item-desc">${T.escapeHtml(s.description)}${s.permissions ? ` <span class="pill pill-rose" style="margin-left:4px;">${T.escapeHtml(s.permissions)}</span>` : ''}</div>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <article class="cmd-card" id="${T.escapeHtml(cmd.name)}">
+              <div class="cmd-head">
+                <div class="cmd-name">
+                  <span class="tok-prefix">${T.escapeHtml(prefix)}</span><span>${T.escapeHtml(cmd.name)}</span>
+                </div>
+                <div class="pill-row">
+                  <span class="pill">${cmd.moduleEmoji} ${T.escapeHtml(cmd.moduleName)}</span>
+                  ${cmd.hasSlash ? `<span class="pill pill-purple">/${T.escapeHtml(cmd.name)}</span>` : ''}
+                  ${cmd.userInstall ? '<span class="pill pill-green">User-Install</span>' : ''}
+                  <span class="pill ${cmd.isStaff ? 'pill-rose' : 'pill-cyan'}">${T.escapeHtml(cmd.permissions.join(', '))}</span>
+                </div>
+              </div>
+              <p class="cmd-desc">${T.escapeHtml(cmd.description)}</p>
+              <div class="syntax-box">
+                <code>${T.renderSyntaxHtml(prefix, cmd.name, cmd.normalizedUsage)}</code>
+                <button class="copy-btn" data-copy="${T.escapeHtml(rawSyntax)}">Copy</button>
+              </div>
+              ${cmd.examples?.length ? `
+                <div class="example-row">
+                  ${cmd.examples.map((ex) => {
+                    const full = `${prefix}${ex}`;
+                    return `<button class="example-chip" type="button" data-copy="${T.escapeHtml(full)}" title="Click to copy">${T.escapeHtml(full)}</button>`;
+                  }).join('')}
+                </div>
+              ` : ''}
+              <div class="cmd-meta">
+                <span><strong>Aliases:</strong> ${cmd.aliases?.length ? cmd.aliases.map((a) => `<code>${T.escapeHtml(prefix + a)}</code>`).join(' ') : 'None'}</span>
+                <span><strong>Cooldown:</strong> <code>${cmd.cooldown}s</code></span>
+                ${cmd.botPermissions?.length ? `<span><strong>Bot Perms:</strong> ${T.escapeHtml(cmd.botPermissions.join(', '))}</span>` : ''}
+              </div>
+              ${subsHtml}
+            </article>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-copy]').forEach((el) => {
+          el.addEventListener('click', () => T.copyText(el.dataset.copy, el.classList.contains('copy-btn') ? el : null));
+        });
+
+        container.querySelectorAll('.sub-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const acc = btn.closest('.sub-accordion');
+            const open = acc.classList.toggle('open');
+            btn.querySelector('span').textContent = open ? '▾' : '▸';
+          });
+        });
+      }
+
+      function renderAll() {
+        const q = searchQuery.trim().toLowerCase();
+        renderSidebar(q);
+        renderCommands();
+      }
+
+      // Events
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        renderAll();
+      });
+
+      document.getElementById('filter-chips').querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeFilter = chip.dataset.filter;
+          renderAll();
+        });
+      });
+
+      document.getElementById('expand-all-btn').addEventListener('click', (e) => {
+        expandAll = !expandAll;
+        e.currentTarget.textContent = expandAll ? 'Collapse All Subs' : 'Expand All Subs';
+        renderCommands();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.key === '/' && document.activeElement !== searchInput) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      T.onPrefixChange(() => renderCommands());
+      renderAll();
+
+      // Hash deep-link scroll & highlight (#booster, #fakeperm, etc.)
+      if (location.hash) {
+        const targetId = decodeURIComponent(location.hash.slice(1));
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetEl.classList.add('highlighted');
+            const acc = targetEl.querySelector('.sub-accordion');
+            if (acc) {
+              acc.classList.add('open');
+              const arrow = acc.querySelector('.sub-toggle span');
+              if (arrow) arrow.textContent = '▾';
+            }
+          }, 120);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>twentyFive — Docs &amp; Modules Guide</title>
+  <meta name="description" content="Official documentation for twentyFive Discord bot: modular architecture, Bleed-inspired command syntax, Arcade, AI Studio, Music, Fake Permissions, and QoL tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-group">
+        <div class="sidebar-heading">Getting Started</div>
+        <a class="sidebar-item active" href="#intro"><span class="sidebar-item-left"><span>⚡</span><span class="sidebar-item-label">Introduction</span></span></a>
+        <a class="sidebar-item" href="#setup"><span class="sidebar-item-left"><span>🚀</span><span class="sidebar-item-label">30-Second Setup</span></span></a>
+        <a class="sidebar-item" href="#syntax"><span class="sidebar-item-left"><span>⌨️</span><span class="sidebar-item-label">Command Syntax</span></span></a>
+        <a class="sidebar-item" href="#permissions"><span class="sidebar-item-left"><span>🛡️</span><span class="sidebar-item-label">Fake Permissions</span></span></a>
+      </div>
+      <div id="sidebar-modules"></div>
+      <div class="sidebar-group">
+        <div class="sidebar-heading">Platform</div>
+        <a class="sidebar-item" href="#context-menus"><span class="sidebar-item-left"><span>🖱️</span><span class="sidebar-item-label">Apps &amp; Context Menus</span></span></a>
+        <a class="sidebar-item" href="#voting"><span class="sidebar-item-left"><span>🗳️</span><span class="sidebar-item-label">Top.gg &amp; Voting</span></span></a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="intro">
+        <div class="eyebrow">TWENTYFIVE // DOCS V2</div>
+        <h1>The modular Discord bot built for speed, style &amp; chaos.</h1>
+        <p>
+          Obsidian Studio visuals, Bleed-inspired prefix &amp; slash syntax, borderless Arcade games, AI command routing,
+          Lavalink music, Fake Permissions, Booster custom roles, and everyday server QoL — all inside one clean bot with zero paywalls.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="./commands.html">Explore All Commands →</a>
+          <a class="btn" href="#syntax">Read Syntax Guide</a>
+          <a class="btn" id="hero-vote" href="https://top.gg/bot/484480272281239554/vote" target="_blank" rel="noopener">Vote on Top.gg</a>
+        </div>
+        <div class="stats-row" id="stats-row"></div>
+      </section>
+
+      <section class="doc-section" id="setup">
+        <h2>🚀 30-Second Server Setup</h2>
+        <p class="lead">When twentyFive joins your server, it posts one interactive onboarding card. You can also configure everything in seconds using the commands below.</p>
+        <div class="grid-3">
+          <div class="panel">
+            <div class="step-badge">1</div>
+            <h3>Unlock Core Modules</h3>
+            <p style="margin-bottom:10px;">Enable the modules you want or launch your Mission Control dashboard.</p>
+            <div class="syntax-box"><code data-dyn="dashboard">!dashboard</code><button class="copy-btn" data-copy-dyn="dashboard">Copy</button></div>
+          </div>
+          <div class="panel">
+            <div class="step-badge">2</div>
+            <h3>Welcome &amp; Chat Drops</h3>
+            <p style="margin-bottom:10px;">Turn on Obsidian Studio Welcome PNG banners and live activity drops.</p>
+            <div class="syntax-box"><code data-dyn="welcome setup">!welcome setup</code><button class="copy-btn" data-copy-dyn="welcome setup">Copy</button></div>
+          </div>
+          <div class="panel">
+            <div class="step-badge">3</div>
+            <h3>Safe Staff Access</h3>
+            <p style="margin-bottom:10px;">Grant bot-only powers with Fake Permissions — zero native Discord risk.</p>
+            <div class="syntax-box"><code data-dyn="fakeperm add @Mod ban_members">!fakeperm add @Mod ban_members</code><button class="copy-btn" data-copy-dyn="fakeperm add @Mod ban_members">Copy</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="syntax">
+        <h2>⌨️ Command Syntax Guide</h2>
+        <p class="lead">
+          twentyFive follows a consistent Bleed-inspired grammar across every prefix command and slash command. Toggle your preferred prefix in the top bar (<code>!</code>, <code>,</code>, <code>.</code>, or <code>/</code>) and every example updates live.
+        </p>
+
+        <div class="panel" style="margin-bottom:16px;">
+          <h3 style="margin-bottom:10px;">Anatomy of a Command</h3>
+          <div class="syntax-box" style="margin-bottom:12px;">
+            <code id="syntax-anatomy"></code>
+            <button class="copy-btn" id="syntax-copy">Copy</button>
+          </div>
+          <div class="pill-row">
+            <span class="pill">prefix</span>
+            <span class="pill">command</span>
+            <span class="pill pill-purple">subcommand</span>
+            <span class="pill pill-cyan">&lt;required&gt;</span>
+            <span class="pill pill-green">[optional]</span>
+            <span class="pill pill-gold">--flag value</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <table class="ref-table">
+              <thead><tr><th>Notation</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>&lt;arg&gt;</code></td><td>Required parameter — must be provided.</td></tr>
+                <tr><td><code>[arg]</code></td><td>Optional parameter — falls back to a sensible default.</td></tr>
+                <tr><td><code>a | b</code></td><td>Choose one of the listed literal options or subcommands.</td></tr>
+                <tr><td><code>--flag val</code></td><td>Named option (e.g. <code>--stock 10</code>, <code>--desc ...</code>).</td></tr>
+                <tr><td><code>&lt;member&gt;</code></td><td>@mention, user ID, or username.</td></tr>
+                <tr><td><code>&lt;role&gt;</code></td><td>@mention, role ID, or exact/partial role name.</td></tr>
+                <tr><td><code>&lt;channel&gt;</code></td><td>#channel mention, channel ID, or name.</td></tr>
+                <tr><td><code>&lt;duration&gt;</code></td><td>Compact time: <code>30s</code>, <code>15m</code>, <code>2h</code>, <code>7d</code>.</td></tr>
+                <tr><td><code>&lt;amount&gt;</code></td><td>Numbers with shorthand: <code>500</code>, <code>2.5k</code>, <code>1m</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <table class="ref-table">
+              <thead><tr><th>Standard Verb</th><th>Accepted Shortcuts</th></tr></thead>
+              <tbody>
+                <tr><td><code>add</code></td><td><code>+</code>, <code>create</code>, <code>enable</code>, <code>on</code></td></tr>
+                <tr><td><code>remove</code></td><td><code>-</code>, <code>rm</code>, <code>del</code>, <code>delete</code>, <code>disable</code>, <code>off</code></td></tr>
+                <tr><td><code>list</code></td><td><code>ls</code>, <code>show</code></td></tr>
+                <tr><td><code>view</code></td><td><code>info</code>, <code>get</code>, <code>check</code>, <code>status</code></td></tr>
+                <tr><td><code>clear</code></td><td><code>reset</code>, <code>wipe</code>, <code>purge</code></td></tr>
+              </tbody>
+            </table>
+            <div class="panel" style="margin-top:14px;">
+              <h3>Custom Server Aliases</h3>
+              <p style="margin-bottom:10px;">Shorten any command — including preset subcommands &amp; args — with zero shadowing of core commands.</p>
+              <div class="syntax-box"><code data-dyn="alias add mines game mines">!alias add mines game mines</code><button class="copy-btn" data-copy-dyn="alias add mines game mines">Copy</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="permissions">
+        <h2>🛡️ Fake Permissions &amp; 6-Tier Access Control</h2>
+        <p class="lead">
+          Never hand out risky native Discord Administrator perms to trial staff again. Use <code id="fp-inline">!fakeperm add &lt;role&gt; &lt;perm&gt;</code> to grant strictly bot-enforced powers evaluated in this exact priority order:
+        </p>
+        <div class="tier-list" style="margin-bottom:16px;">
+          <div class="tier-row"><span class="tier-num">TIER 1</span><span><strong>Bot Owner / Bot Admin</strong> — Unrestricted global maintenance access.</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 2</span><span><strong>Server Owner</strong> — Full access to every enabled command in their guild.</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 3</span><span><strong>Explicit User Override</strong> — Per-user allow/deny rules (<code>command &gt; module &gt; all</code>).</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 4</span><span><strong>Explicit Channel Rule</strong> — Lock or allow commands in specific channels.</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 5</span><span><strong>Role Override (Fake Permissions)</strong> — Highest role position wins; powers <code>fakeperm</code>.</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 6</span><span><strong>Native Discord Permissions</strong> — Default fallback using standard Discord role flags.</span></div>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill-cyan">ban_members</span>
+          <span class="pill pill-cyan">kick_members</span>
+          <span class="pill pill-cyan">moderate_members</span>
+          <span class="pill pill-cyan">manage_messages</span>
+          <span class="pill pill-cyan">manage_channels</span>
+          <span class="pill pill-cyan">manage_roles</span>
+          <span class="pill pill-cyan">manage_nicknames</span>
+          <span class="pill pill-cyan">manage_expressions</span>
+          <span class="pill pill-cyan">manage_guild</span>
+          <span class="pill pill-gold">administrator</span>
+        </div>
+      </section>
+
+      <section class="doc-section" id="modules">
+        <h2>📦 Modules Reference</h2>
+        <p class="lead">Every server module can be toggled independently with <code id="md-inline">!modules enable &lt;id&gt;</code> or <code id="md-inline2">!modules disable &lt;id&gt;</code>. Click any module’s explorer button to view full syntax &amp; subcommands.</p>
+        <div id="modules-container"></div>
+      </section>
+
+      <section class="doc-section" id="context-menus">
+        <h2>🖱️ Right-Click Apps &amp; User-Install</h2>
+        <p class="lead">Apps marked <span class="pill pill-green">User-Install</span> work in <strong>any Discord server or DM</strong> — even if twentyFive isn’t invited to that server.</p>
+        <div class="grid-3" id="context-grid"></div>
+      </section>
+
+      <section class="doc-section" id="voting">
+        <h2>🗳️ Top.gg Voting &amp; Perks</h2>
+        <p class="lead">Support twentyFive every 12 hours to unlock instant Arcade chips, stacking XP boosts, and weekly streak crates.</p>
+        <div class="grid-3">
+          <div class="panel"><h3>+500 Arcade Chips</h3><p>Delivered automatically whenever the optional Top.gg webhook listener is enabled (<code>TOPGG_WEBHOOK_AUTH</code>).</p></div>
+          <div class="panel"><h3>12h 1.25× XP Boost</h3><p>Stacks cleanly with your daily streak and VIP tier across both Server and Global XP curves.</p></div>
+          <div class="panel"><h3>7-Day Streak Crate</h3><p>Hit 7 consecutive votes to crack a bonus <strong>+1,500 Chips</strong> crate automatically.</p></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span id="footer-meta">twentyFive Documentation</span>
+        <span>
+          <a href="./commands.html">Commands Directory</a> ·
+          <a href="https://github.com/Jerated/twentyfive-docs" target="_blank" rel="noopener">GitHub</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./assets/data.js"></script>
+  <script src="./assets/shared.js"></script>
+  <script>
+    (function () {
+      const D = window.TWENTYFIVE_DOCS;
+      const T = window.TFDocs;
+      T.renderTopbar('overview');
+
+      // Stats
+      const statsEl = document.getElementById('stats-row');
+      const cards = [
+        { val: D.stats.modules, lbl: 'Public Modules' },
+        { val: D.stats.commands, lbl: 'Total Commands' },
+        { val: D.stats.slashCommands, lbl: 'Slash Commands' },
+        { val: D.stats.subcommandTotal, lbl: 'Subcommands' },
+        { val: D.stats.contextMenus, lbl: 'Context Menus' },
+        { val: D.stats.userInstallApps, lbl: 'User-Install Apps' },
+      ];
+      statsEl.innerHTML = cards.map((c) => `<div class="stat-card"><div class="stat-val">${c.val}</div><div class="stat-lbl">${c.lbl}</div></div>`).join('');
+
+      document.getElementById('hero-vote').href = D.meta.voteUrl;
+      document.getElementById('footer-meta').textContent = `twentyFive Docs · Generated ${D.meta.generatedAt} · Default prefix ${D.meta.defaultPrefix}`;
+
+      // Group modules in sidebar + main container
+      const groups = new Map();
+      for (const m of D.modules) {
+        if (!groups.has(m.group)) groups.set(m.group, []);
+        groups.get(m.group).push(m);
+      }
+
+      const sbMods = document.getElementById('sidebar-modules');
+      sbMods.innerHTML = [...groups.entries()].map(([groupName, mods]) => `
+        <div class="sidebar-group">
+          <div class="sidebar-heading">${T.escapeHtml(groupName)}</div>
+          ${mods.map((m) => `
+            <a class="sidebar-item" href="#mod-${T.escapeHtml(m.id)}">
+              <span class="sidebar-item-left"><span>${m.emoji}</span><span class="sidebar-item-label">${T.escapeHtml(m.name)}</span></span>
+              <span class="sidebar-count">${m.commandCount}</span>
+            </a>
+          `).join('')}
+        </div>
+      `).join('');
+
+      const modContainer = document.getElementById('modules-container');
+      modContainer.innerHTML = D.modules.map((m) => `
+        <article class="module-card" id="mod-${T.escapeHtml(m.id)}">
+          <div class="module-card-head">
+            <div class="module-card-title">
+              <span>${m.emoji}</span>
+              <span>${T.escapeHtml(m.name)}</span>
+              <span class="pill">${T.escapeHtml(m.id)}</span>
+              ${m.locked ? '<span class="pill pill-gold">Always On</span>' : ''}
+            </div>
+            <a class="btn" href="./commands.html?module=${encodeURIComponent(m.id)}">Browse ${m.commandCount} command${m.commandCount === 1 ? '' : 's'} →</a>
+          </div>
+          <p style="margin:0;color:var(--text-dim);font-size:0.92rem;">${T.escapeHtml(m.description)}</p>
+          ${m.highlights?.length ? `<ul class="module-list">${m.highlights.map((h) => `<li>${T.formatInlineCode(h)}</li>`).join('')}</ul>` : ''}
+          <div class="pill-row">
+            ${m.sampleCommands.map((c) => `<a class="cmd-chip" data-cmd-chip="${T.escapeHtml(c)}" href="./commands.html#${encodeURIComponent(c)}">!${T.escapeHtml(c)}</a>`).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      // Context Menus
+      const ctxGrid = document.getElementById('context-grid');
+      ctxGrid.innerHTML = D.contextMenus.map((c) => `
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;">${T.escapeHtml(c.name)}</h3>
+            <span class="pill ${c.userInstall ? 'pill-green' : 'pill-cyan'}">${c.userInstall ? 'User-Install' : 'Server'}</span>
+          </div>
+          <p style="margin-bottom:10px;">${T.escapeHtml(c.description)}</p>
+          <div class="pill-row">
+            <span class="pill">Right-click ${T.escapeHtml(c.type)}</span>
+            <span class="pill">${T.escapeHtml(c.moduleId)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Live prefix updater
+      function applyPrefix(p) {
+        document.querySelectorAll('[data-dyn]').forEach((el) => {
+          el.textContent = p + el.dataset.dyn;
+        });
+        document.querySelectorAll('[data-cmd-chip]').forEach((el) => {
+          el.textContent = p + el.dataset.cmdChip;
+        });
+        document.getElementById('syntax-anatomy').innerHTML = T.renderSyntaxHtml(p, 'shop', '<price> <role|perk> <name> [--stock N]', 'add');
+        document.getElementById('syntax-copy').onclick = (e) => T.copyText(`${p}shop add 2500 @VIP VIP Pass --stock 10`, e.currentTarget);
+        document.getElementById('fp-inline').textContent = `${p}fakeperm add <role> <perm>`;
+        document.getElementById('md-inline').textContent = `${p}modules enable <id>`;
+        document.getElementById('md-inline2').textContent = `${p}modules disable <id>`;
+      }
+
+      document.querySelectorAll('[data-copy-dyn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          T.copyText(T.getPrefix() + btn.dataset.copyDyn, btn);
+        });
+      });
+
+      applyPrefix(T.getPrefix());
+      T.onPrefixChange(applyPrefix);
+
+      // Mobile drawer close on nav click
+      document.querySelectorAll('.sidebar-item').forEach((a) => {
+        a.addEventListener('click', () => document.querySelector('.sidebar')?.classList.remove('open'));
+      });
+    })();
+  </script>
+</body>
+</html>
