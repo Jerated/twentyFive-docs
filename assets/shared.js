@@ -131,7 +131,7 @@
             <span class="prefix-label">Prefix</span>
             ${prefixButtons}
           </div>
-          <a class="btn btn-gh" href="${escapeHtml(meta.repoUrl || 'https://github.com/Jerated/twentyfive-docs')}" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-gh" href="${escapeHtml(meta.repoUrl || 'https://github.com/Jerated/twentyFive-docs')}" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-primary" href="${escapeHtml(meta.inviteUrl || '#')}" target="_blank" rel="noopener">Invite Bot</a>
         </div>
       </div>

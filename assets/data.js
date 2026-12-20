@@ -5,8 +5,8 @@ window.TWENTYFIVE_DOCS = {
     "botTag": "twentyFive#2525",
     "clientId": "484480272281239554",
     "defaultPrefix": "!",
-    "repoUrl": "https://github.com/Jerated/twentyfive-docs",
-    "docsUrl": "https://jerated.github.io/twentyfive-docs",
+    "repoUrl": "https://github.com/Jerated/twentyFive-docs",
+    "docsUrl": "https://jerated.github.io/twentyFive-docs",
     "inviteUrl": "https://discord.com/oauth2/authorize?client_id=484480272281239554&permissions=8&scope=bot%20applications.commands",
     "voteUrl": "https://top.gg/bot/484480272281239554/vote",
     "generatedAt": "2026-12-20"
