@@ -13,11 +13,11 @@ window.TWENTYFIVE_DOCS = {
   },
   "stats": {
     "modules": 17,
-    "commands": 112,
+    "commands": 113,
     "slashCommands": 100,
     "contextMenus": 7,
     "userInstallApps": 21,
-    "subcommandTotal": 222
+    "subcommandTotal": 238
   },
   "modules": [
     {
@@ -128,11 +128,11 @@ window.TWENTYFIVE_DOCS = {
       "locked": false,
       "sampleCommands": [
         "filter",
-        "lastfm",
         "lyrics",
         "mode",
         "musicsetup",
-        "pause"
+        "pause",
+        "play"
       ]
     },
     {
@@ -328,9 +328,10 @@ window.TWENTYFIVE_DOCS = {
         "Discord Native AutoMod rule syncing plus configurable Anti-Spam, Anti-Link, Bad Words & Anti-Raid",
         "Emergency full-server `lockdown` and automatic strike escalation"
       ],
-      "commandCount": 2,
+      "commandCount": 3,
       "locked": false,
       "sampleCommands": [
+        "antinuke",
         "automod",
         "lockdown"
       ]
@@ -1996,51 +1997,6 @@ window.TWENTYFIVE_DOCS = {
       "subcommands": []
     },
     {
-      "name": "lastfm",
-      "moduleId": "music",
-      "moduleName": "Music",
-      "moduleEmoji": "🎵",
-      "aliases": [
-        "lfm",
-        "lf",
-        "lfnp",
-        "wk",
-        "whoknows",
-        "crowns",
-        "collage"
-      ],
-      "description": "Last.fm music stats, Now Playing, Who Knows, Artist Crowns & 3×3 collages in 16-bit pixel art.",
-      "details": "• `fm set <username>` / `fm unlink` — Link or unlink your Last.fm account\n• `fm` / `np [@user]` — Pixel-art Now Playing / Last Played card\n• `wk [artist]` — Who Knows leaderboard & live **Artist Crown** steals\n• `crowns [@user]` — View artist crowns held in this server\n• `collage [7d|1m|3m|6m|12m|all]` — 3×3 Top Albums pixel-bordered collage\n• `fm top <artists|albums|tracks> [period]` — Top charts list",
-      "usage": "<set|unlink|np|wk|crowns|collage|top> [...]",
-      "normalizedUsage": "<set|unlink|np|wk|crowns|collage|top> [...]",
-      "examples": [
-        "fm set yourname",
-        "np",
-        "wk Kanye West",
-        "crowns",
-        "collage 1m"
-      ],
-      "permissions": [
-        "Everyone"
-      ],
-      "isStaff": false,
-      "botPermissions": [],
-      "cooldown": 4,
-      "hasSlash": true,
-      "userInstall": true,
-      "interactive": false,
-      "subcommands": [
-        {
-          "name": "top",
-          "aliases": [],
-          "usage": "<artists|albums|tracks> [period]",
-          "description": "Top charts list",
-          "permissions": null,
-          "example": "fm top <artists|albums|tracks> [period]"
-        }
-      ]
-    },
-    {
       "name": "lyrics",
       "moduleId": "music",
       "moduleName": "Music",
@@ -2333,6 +2289,71 @@ window.TWENTYFIVE_DOCS = {
       "userInstall": false,
       "interactive": false,
       "subcommands": []
+    },
+    {
+      "name": "scrobble",
+      "moduleId": "music",
+      "moduleName": "Music",
+      "moduleEmoji": "🎵",
+      "aliases": [
+        "lb",
+        "listenbrainz",
+        "sp",
+        "spotify",
+        "wk",
+        "whoknows",
+        "gwk",
+        "taste",
+        "crowns",
+        "collage"
+      ],
+      "description": "100% free music stats powered by automatic Discord Spotify tracking + optional ListenBrainz (no API key needed!).",
+      "details": "• `sp` / `scrobble [@user]` — Live pixel-art Now Playing / Last Played card\n• `wk [artist]` / `gwk [artist]` — Server or Global Who Knows & **Artist Crowns**\n• `crowns [@user]` — View artist crowns held in this server\n• `taste @user [7d|1m|6m|12m|all]` — Compatibility % & shared top artists\n• `collage [3x3|4x4|5x5] [7d|1m|6m|12m|all]` — Pixel-bordered Top Albums collage\n• `sp top <artists|albums|tracks> [period]` — Top charts list\n• `sp plays [artist]` / `sp recent [@user]` / `sp pace [@user]` — Detailed stats\n• `lb set <username>` / `lb unlink` — Optional: link free **ListenBrainz** for full imported history\n• `sp reactions <up> [down] | off` — Custom auto-reactions on NP cards\n• `sp optout` / `sp optin` — Toggle automatic Discord Spotify logging",
+      "usage": "[np|set|unlink|wk|gwk|taste|plays|recent|pace|reactions|crowns|collage|top|optout|optin] [...]",
+      "normalizedUsage": "[np|set|unlink|wk|gwk|taste|plays|recent|pace|reactions|crowns|collage|top|optout|optin] [...]",
+      "examples": [
+        "sp",
+        "wk Drake",
+        "gwk Frank Ocean",
+        "taste @friend",
+        "collage 4x4 1m",
+        "lb set yourname"
+      ],
+      "permissions": [
+        "Everyone"
+      ],
+      "isStaff": false,
+      "botPermissions": [],
+      "cooldown": 4,
+      "hasSlash": true,
+      "userInstall": true,
+      "interactive": false,
+      "subcommands": [
+        {
+          "name": "@user",
+          "aliases": [],
+          "usage": "[7d|1m|6m|12m|all]",
+          "description": "Compatibility % & shared top artists",
+          "permissions": null,
+          "example": "taste @user [7d|1m|6m|12m|all]"
+        },
+        {
+          "name": "top",
+          "aliases": [],
+          "usage": "<artists|albums|tracks> [period]",
+          "description": "Top charts list",
+          "permissions": null,
+          "example": "sp top <artists|albums|tracks> [period]"
+        },
+        {
+          "name": "reactions",
+          "aliases": [],
+          "usage": "<up> [down] | off",
+          "description": "Custom auto-reactions on NP cards",
+          "permissions": null,
+          "example": "sp reactions <up> [down] | off"
+        }
+      ]
     },
     {
       "name": "seek",
@@ -2941,9 +2962,9 @@ window.TWENTYFIVE_DOCS = {
         "br"
       ],
       "description": "Server Booster custom personal role — pick your own role name, hex color & icon (auto-cleaned if boost ends).",
-      "details": "• `booster` — View your custom booster role & status\n• `booster name <name>` — Create or rename your custom booster role\n• `booster color <#hex>` — Set your custom role hex color\n• `booster icon <emoji|none>` — Set role icon (requires Server Boost Level 2+)\n• `booster delete` — Delete your custom booster role\n• `booster toggle <on|off>` — Admin: enable or disable booster custom roles\n• `booster anchor <@role|off>` — Admin: keep booster roles below a specific anchor role",
-      "usage": "[name|color|icon|delete|toggle|anchor] [value]",
-      "normalizedUsage": "[name|color|icon|delete|toggle|anchor] [value]",
+      "details": "• `booster` — View your custom booster role & status\n• `booster name <name>` — Create or rename your custom booster role\n• `booster color <#hex>` — Set your custom role hex color (`booster random` for aesthetic random!)\n• `booster icon <emoji|none>` — Set role icon (requires Server Boost Level 2+)\n• `booster share <@user>` / `unshare <@user>` — Share your booster role (max 2 friends)\n• `booster list` — View all active custom booster roles\n• `booster delete` — Delete your custom booster role\n• `booster toggle <on|off>` / `sharing <on|off>` — Admin: enable or disable features\n• `booster anchor <@role|off>` — Admin: keep booster roles below a specific anchor role",
+      "usage": "[name|color|random|icon|share|unshare|list|delete|toggle|sharing|anchor] [value]",
+      "normalizedUsage": "[name|color|random|icon|share|unshare|list|delete|toggle|sharing|anchor] [value]",
       "examples": [
         "booster",
         "booster name Night Owl",
@@ -2980,7 +3001,7 @@ window.TWENTYFIVE_DOCS = {
           "name": "color",
           "aliases": [],
           "usage": "<#hex>",
-          "description": "Set your custom role hex color",
+          "description": "Set your custom role hex color (`booster random` for aesthetic random!)",
           "permissions": null,
           "example": "booster color <#hex>"
         },
@@ -2993,20 +3014,20 @@ window.TWENTYFIVE_DOCS = {
           "example": "booster icon <emoji|none>"
         },
         {
+          "name": "list",
+          "aliases": [],
+          "usage": "",
+          "description": "View all active custom booster roles",
+          "permissions": null,
+          "example": "booster list"
+        },
+        {
           "name": "delete",
           "aliases": [],
           "usage": "",
           "description": "Delete your custom booster role",
           "permissions": null,
           "example": "booster delete"
-        },
-        {
-          "name": "toggle",
-          "aliases": [],
-          "usage": "<on|off>",
-          "description": "Admin: enable or disable booster custom roles",
-          "permissions": null,
-          "example": "booster toggle <on|off>"
         },
         {
           "name": "anchor",
@@ -3400,7 +3421,7 @@ window.TWENTYFIVE_DOCS = {
         "feeds",
         "notify"
       ],
-      "description": "Automated social notifications for YouTube, Reddit, Bluesky, Kick & Twitch.",
+      "description": "Automated social & RSS notifications for YouTube, Reddit, Bluesky, Kick, Twitch & generic RSS/Atom feeds.",
       "details": "",
       "usage": "<add|remove|list|template|test> ...",
       "normalizedUsage": "<add|remove|list|template|test> ...",
@@ -3408,6 +3429,7 @@ window.TWENTYFIVE_DOCS = {
         "social add youtube @mkbhd #uploads @Notify",
         "social add reddit programming #tech",
         "social add bluesky bsky.app #news",
+        "social add rss https://blog.example.com/feed.xml #news",
         "social list"
       ],
       "permissions": [
@@ -3430,11 +3452,14 @@ window.TWENTYFIVE_DOCS = {
         "wc"
       ],
       "description": "Configure welcome cards, auto-roles, sticky roles, and member verification.",
-      "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc card <on|off>` — Toggle Obsidian Studio PNG welcome/leave banner cards\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc test` — Preview the welcome card in this channel",
-      "usage": "<setup|message|goodbye|boost|autonick|pingonjoin|birthday|card|sticky|verify|test> [value]",
-      "normalizedUsage": "<setup|message|goodbye|boost|autonick|pingonjoin|birthday|card|sticky|verify|test> [value]",
+      "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc farewell <#channel|default|off>` — Set a separate farewell channel\n• `wc banmsg <on|off|channel <#ch|default>|<text>>` — Ban announcement message\n• `wc delay <duration|off>` — Delay human auto-role (e.g. `5m`, `1h`, `1d`)\n• `wc card <on|off>` — Toggle Obsidian Studio PNG welcome/leave banner cards\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc test` — Preview the welcome card in this channel",
+      "usage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|test> [value]",
+      "normalizedUsage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|test> [value]",
       "examples": [
         "wc setup",
+        "wc delay 10m",
+        "wc farewell #goodbye",
+        "wc banmsg on",
         "wc card on",
         "wc sticky on",
         "wc verify #verify @Member 3",
@@ -3473,6 +3498,30 @@ window.TWENTYFIVE_DOCS = {
           "description": "Set or toggle goodbye messages",
           "permissions": null,
           "example": "wc goodbye <text|on|off>"
+        },
+        {
+          "name": "farewell",
+          "aliases": [],
+          "usage": "<#channel|default|off>",
+          "description": "Set a separate farewell channel",
+          "permissions": null,
+          "example": "wc farewell <#channel|default|off>"
+        },
+        {
+          "name": "banmsg",
+          "aliases": [],
+          "usage": "<on|off|channel <#ch|default>|<text>>",
+          "description": "Ban announcement message",
+          "permissions": null,
+          "example": "wc banmsg <on|off|channel <#ch|default>|<text>>"
+        },
+        {
+          "name": "delay",
+          "aliases": [],
+          "usage": "<duration|off>",
+          "description": "Delay human auto-role (e.g. `5m`, `1h`, `1d`)",
+          "permissions": null,
+          "example": "wc delay <duration|off>"
         },
         {
           "name": "card",
@@ -3517,13 +3566,13 @@ window.TWENTYFIVE_DOCS = {
         "star"
       ],
       "description": "Configure Starboard channel, custom reaction emoji, threshold, and self-star.",
-      "details": "Hall-of-fame highlight board with custom emoji support:\n• `star status` — View current Starboard settings\n• `star channel <#ch|off>` — Set or disable the Starboard channel\n• `star emoji <emoji>` — Set any Unicode emoji (🔥, 💀, ⭐) or custom server emoji\n• `star threshold <1-50>` — Reactions needed to highlight a message\n• `star selfstar <on|off>` — Allow/block users starring their own messages",
-      "usage": "<setup|status|channel|emoji|threshold|selfstar> [value]",
-      "normalizedUsage": "<setup|status|channel|emoji|threshold|selfstar> [value]",
+      "details": "Hall-of-fame highlight board with custom emoji support:\n• `star status` — View current Starboard settings\n• `star channel <#ch|off>` — Set or disable the Starboard channel\n• `star emoji <emoji>` — Set any Unicode emoji (🔥, 💀, ⭐) or custom server emoji\n• `star threshold <1-50>` — Reactions needed to highlight a message\n• `star selfstar <on|off>` — Allow/block users starring their own messages\n• `star board <add <emoji> <#ch> [threshold] | remove <emoji|#ch> | list>` — Add Skullboard, Clownboard, Fireboard, etc. (up to 6 extra!)",
+      "usage": "<setup|status|channel|emoji|threshold|selfstar|board|ratio> [value]",
+      "normalizedUsage": "<setup|status|channel|emoji|threshold|selfstar|board|ratio> [value]",
       "examples": [
         "star channel #starboard",
-        "star emoji 🔥",
-        "star threshold 3"
+        "star board add 💀 #skullboard 3",
+        "star board list"
       ],
       "permissions": [
         "Manage Guild"
@@ -3574,6 +3623,14 @@ window.TWENTYFIVE_DOCS = {
           "description": "Allow/block users starring their own messages",
           "permissions": null,
           "example": "star selfstar <on|off>"
+        },
+        {
+          "name": "board",
+          "aliases": [],
+          "usage": "<add <emoji> <#ch> [threshold] | remove <emoji|#ch> | list>",
+          "description": "Add Skullboard, Clownboard, Fireboard, etc. (up to 6 extra!)",
+          "permissions": null,
+          "example": "star board <add <emoji> <#ch> [threshold] | remove <emoji|#ch> | list>"
         }
       ]
     },
@@ -3586,15 +3643,16 @@ window.TWENTYFIVE_DOCS = {
         "tg",
         "tags"
       ],
-      "description": "Fetch, create, delete, or list custom server tags & keyword auto-responders.",
-      "details": "Custom server tags & auto-responders:\n• `tag <name>` — Display a saved tag (available to everyone)\n• `tag list` — List all tags & auto-responders\n• `tag + <name> <content>` — Create or update a tag (Manage Messages)\n• `tag auto <trigger> <response>` — Create a keyword auto-responder (Manage Messages)\n• `tag - <name>` — Delete a tag or auto-responder (Manage Messages)",
-      "usage": "<name | list | + <name> <content> | auto <trigger> <response> | - <name>>",
-      "normalizedUsage": "<name | list | + <name> <content> | auto <trigger> <response> | - <name>>",
+      "description": "Custom tags, TagScript-lite logic, regex triggers, keyword auto-responders & reaction triggers.",
+      "details": "Custom server tags, TagScript-lite & auto-responders:\n• `tag <name> [args...]` — Run a saved tag (supports TagScript-lite & `$v` embeds)\n• `tag list` — List all tags, auto-responders & regex triggers\n• `tag raw <name>` — View a tag's raw source & trigger pattern\n• `tag syntax` — TagScript-lite cheat sheet\n• `tag + <name> <content>` — Create or update a tag (Manage Messages)\n• `tag auto <trigger> <response>` — Create a keyword auto-responder\n• `tag regex <name> </pattern/flags> <response>` — Create a regex auto-trigger\n• `tag react <add|remove|list> ...` — Emoji reaction triggers\n• `tag - <name>` — Delete a tag or trigger",
+      "usage": "<name [args] | list | raw <name> | syntax | + <name> <content> | auto <trigger> <response> | regex <name> </pat/i> <response> | react ... | - <name>>",
+      "normalizedUsage": "<name [args] | list | raw <name> | syntax | + <name> <content> | auto <trigger> <response> | regex <name> </pat/i> <response> | react ... | - <name>>",
       "examples": [
         "tag ip",
-        "tag + ip play.myserver.com",
-        "tag auto \"how to apply\" Check #applications!",
-        "tag list"
+        "tag + roll You rolled **{range:1-6}**!",
+        "tag + greet {if:isbooster|Welcome VIP {user}!|Welcome {user}!}",
+        "tag regex hi /^hi\\s+(\\w+)/i Hello {group(1)}!",
+        "tag syntax"
       ],
       "permissions": [
         "Everyone"
@@ -3610,9 +3668,25 @@ window.TWENTYFIVE_DOCS = {
           "name": "list",
           "aliases": [],
           "usage": "",
-          "description": "List all tags & auto-responders",
+          "description": "List all tags, auto-responders & regex triggers",
           "permissions": null,
           "example": "tag list"
+        },
+        {
+          "name": "raw",
+          "aliases": [],
+          "usage": "<name>",
+          "description": "View a tag's raw source & trigger pattern",
+          "permissions": null,
+          "example": "tag raw <name>"
+        },
+        {
+          "name": "syntax",
+          "aliases": [],
+          "usage": "",
+          "description": "TagScript-lite cheat sheet",
+          "permissions": null,
+          "example": "tag syntax"
         },
         {
           "name": "+",
@@ -3626,15 +3700,31 @@ window.TWENTYFIVE_DOCS = {
           "name": "auto",
           "aliases": [],
           "usage": "<trigger> <response>",
-          "description": "Create a keyword auto-responder (Manage Messages)",
+          "description": "Create a keyword auto-responder",
           "permissions": null,
           "example": "tag auto <trigger> <response>"
+        },
+        {
+          "name": "regex",
+          "aliases": [],
+          "usage": "<name> </pattern/flags> <response>",
+          "description": "Create a regex auto-trigger",
+          "permissions": null,
+          "example": "tag regex <name> </pattern/flags> <response>"
+        },
+        {
+          "name": "react",
+          "aliases": [],
+          "usage": "<add|remove|list> ...",
+          "description": "Emoji reaction triggers",
+          "permissions": null,
+          "example": "tag react <add|remove|list> ..."
         },
         {
           "name": "-",
           "aliases": [],
           "usage": "<name>",
-          "description": "Delete a tag or auto-responder (Manage Messages)",
+          "description": "Delete a tag or trigger",
           "permissions": null,
           "example": "tag - <name>"
         }
@@ -4605,9 +4695,9 @@ window.TWENTYFIVE_DOCS = {
         "voicemaster"
       ],
       "description": "Manage voice channels & VoiceMaster (+, -, name, limit, bitrate, lock/unlock, mute, deafen, move, kick, master, list).",
-      "details": "Unified voice channel manager (defaults to your current VC when omitted):\n• `vc + <name> [limit]` — Create a voice channel\n• `vc - <vcId|name>` — Delete a voice channel\n• `vc name [vcId] <newName>` — Rename a VC\n• `vc limit [vcId] <0-99>` — Set user limit (`0` = unlimited)\n• `vc bitrate [vcId] <kbps>` — Set bitrate (e.g. `64`, `96`)\n• `vc lock [vcId]` / `vc unlock [vcId]` — Lock or unlock connecting\n• `vc mute <@user|id|all>` / `vc unmute <@user|id|all>` — Server VC mute/unmute\n• `vc deafen <@user|id>` / `vc undeafen <@user|id>` — Server VC deafen/undeafen\n• `vc kick <@user|id>` — Disconnect a member from voice\n• `vc move <@user|id|all> <vcId|name>` — Move member(s) to another VC\n• `vc status [vcId] <text|clear>` — Set or clear the live VC status subtitle\n• `vc sound [vcId] <name|list>` — Play a server Soundboard sound in VC (zero FFmpeg)\n• `vc list` — List all voice channels with member counts & IDs",
-      "usage": "<+|-|name|limit|bitrate|lock|unlock|mute|unmute|deafen|undeafen|kick|move|temp|list> ...",
-      "normalizedUsage": "<+|-|name|limit|bitrate|lock|unlock|mute|unmute|deafen|undeafen|kick|move|temp|list> ...",
+      "details": "Unified voice channel manager (defaults to your current VC when omitted):\n• `vc + <name> [limit]` — Create a voice channel\n• `vc - <vcId|name>` — Delete a voice channel\n• `vc name [vcId] <newName>` — Rename a VC\n• `vc limit [vcId] <0-99>` — Set user limit (`0` = unlimited)\n• `vc bitrate [vcId] <kbps>` — Set bitrate (e.g. `64`, `96`)\n• `vc lock [vcId]` / `vc unlock [vcId]` — Lock or unlock connecting\n• `vc mute <@user|id|all>` / `vc unmute <@user|id|all>` — Server VC mute/unmute\n• `vc deafen <@user|id>` / `vc undeafen <@user|id>` — Server VC deafen/undeafen\n• `vc kick <@user|id>` — Disconnect a member from voice\n• `vc move <@user|id|all> <vcId|name>` — Move member(s) to another VC\n• `vc status [vcId] <text|clear>` — Set or clear the live VC status subtitle\n• `vc sound [vcId] <name|list>` — Play a server Soundboard sound in VC (zero FFmpeg)\n• `vc link <add|remove|clear|list> <#vc|all> <@role>` — Auto-assign role while in a VC\n• `vc list` — List all voice channels with member counts & IDs",
+      "usage": "<+|-|name|limit|bitrate|lock|unlock|mute|unmute|deafen|undeafen|kick|move|link|temp|list> ...",
+      "normalizedUsage": "<+|-|name|limit|bitrate|lock|unlock|mute|unmute|deafen|undeafen|kick|move|link|temp|list> ...",
       "examples": [
         "vc + Gaming 5",
         "vc limit 4",
@@ -4701,6 +4791,14 @@ window.TWENTYFIVE_DOCS = {
           "example": "vc sound [vcId] <name|list>"
         },
         {
+          "name": "link",
+          "aliases": [],
+          "usage": "<add|remove|clear|list> <#vc|all> <@role>",
+          "description": "Auto-assign role while in a VC",
+          "permissions": null,
+          "example": "vc link <add|remove|clear|list> <#vc|all> <@role>"
+        },
+        {
           "name": "list",
           "aliases": [],
           "usage": "",
@@ -4762,6 +4860,78 @@ window.TWENTYFIVE_DOCS = {
           "description": "View all split-channel log routes",
           "permissions": null,
           "example": "logs routes"
+        }
+      ]
+    },
+    {
+      "name": "antinuke",
+      "moduleId": "automod",
+      "moduleName": "AutoMod & Anti-Raid",
+      "moduleEmoji": "🛡️",
+      "aliases": [
+        "an",
+        "nukeguard"
+      ],
+      "description": "Bleed-grade Anti-Nuke protection: blocks mass bans/kicks/deletes, rogue bots, vanity edits & role escalation.",
+      "details": "Owner / Trusted Anti-Nuke Admin only:\n• `an` / `an status` — Open the Anti-Nuke security dashboard\n• `an on` / `an off` — Toggle the Anti-Nuke Kill Switch\n• `an punishment <strip|kick|ban>` — Choose automatic punishment\n• `an threshold <1-15> [windowSec]` — Set trigger limit & window\n• `an module <key|all> <on|off>` — Toggle individual protections (`channel`, `role`, `ban`, `kick`, `webhook`, `botadd`, `vanity`, `perms`)\n• `an wl <add|remove|list> [@user|@role]` — Manage whitelisted users & roles\n• `an admin <add|remove|list> [@user]` — Server Owner: delegate Anti-Nuke admins",
+      "usage": "[status|on|off|punishment|threshold|module|wl|admin] [...]",
+      "normalizedUsage": "[status|on|off|punishment|threshold|module|wl|admin] [...]",
+      "examples": [
+        "an on",
+        "an punishment ban",
+        "an threshold 3 15",
+        "an module vanity on",
+        "an wl add @TrustedMod"
+      ],
+      "permissions": [
+        "Everyone"
+      ],
+      "isStaff": false,
+      "botPermissions": [],
+      "cooldown": 3,
+      "hasSlash": false,
+      "userInstall": false,
+      "interactive": false,
+      "subcommands": [
+        {
+          "name": "punishment",
+          "aliases": [],
+          "usage": "<strip|kick|ban>",
+          "description": "Choose automatic punishment",
+          "permissions": null,
+          "example": "an punishment <strip|kick|ban>"
+        },
+        {
+          "name": "threshold",
+          "aliases": [],
+          "usage": "<1-15> [windowSec]",
+          "description": "Set trigger limit & window",
+          "permissions": null,
+          "example": "an threshold <1-15> [windowSec]"
+        },
+        {
+          "name": "module",
+          "aliases": [],
+          "usage": "<key|all> <on|off>",
+          "description": "Toggle individual protections (`channel`, `role`, `ban`, `kick`, `webhook`, `botadd`, `vanity`, `perms`)",
+          "permissions": null,
+          "example": "an module <key|all> <on|off>"
+        },
+        {
+          "name": "wl",
+          "aliases": [],
+          "usage": "<add|remove|list> [@user|@role]",
+          "description": "Manage whitelisted users & roles",
+          "permissions": null,
+          "example": "an wl <add|remove|list> [@user|@role]"
+        },
+        {
+          "name": "admin",
+          "aliases": [],
+          "usage": "<add|remove|list> [@user]",
+          "description": "Server Owner: delegate Anti-Nuke admins",
+          "permissions": null,
+          "example": "an admin <add|remove|list> [@user]"
         }
       ]
     },
