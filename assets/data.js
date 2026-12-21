@@ -3445,7 +3445,7 @@ window.TWENTYFIVE_DOCS = {
         "wc"
       ],
       "description": "Configure welcome cards, auto-roles, sticky roles, and member verification.",
-      "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc farewell <#channel|default|off>` — Set a separate farewell channel\n• `wc banmsg <on|off|channel <#ch|default>|<text>>` — Ban announcement message\n• `wc delay <duration|off>` — Delay human auto-role (e.g. `5m`, `1h`, `1d`)\n• `wc card <on|off>` — Toggle custom pixel-art PNG welcome/leave banner cards\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc captcha <#channel> <@role> [minAgeDays]` — Post a pixel-art CAPTCHA verification gate\n• `wc test` — Preview the welcome card in this channel",
+      "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc farewell <#channel|default|off>` — Set a separate farewell channel\n• `wc banmsg <on|off|channel <#ch|default>|<text>>` — Ban announcement message\n• `wc delay <duration|off>` — Delay human auto-role (e.g. `5m`, `1h`, `1d`)\n• `wc card <on|off|scene <key|list>>` — Toggle pixel welcome cards & pick from 14 scenes\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc captcha <#channel> <@role> [minAgeDays]` — Post a pixel-art CAPTCHA verification gate\n• `wc test` — Preview the welcome card in this channel",
       "usage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|captcha|test> [value]",
       "normalizedUsage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|captcha|test> [value]",
       "examples": [
@@ -3517,10 +3517,10 @@ window.TWENTYFIVE_DOCS = {
         {
           "name": "card",
           "aliases": [],
-          "usage": "<on|off>",
-          "description": "Toggle custom pixel-art PNG welcome/leave banner cards",
+          "usage": "<on|off|scene <key|list>>",
+          "description": "Toggle pixel welcome cards & pick from 14 scenes",
           "permissions": null,
-          "example": "wc card <on|off>"
+          "example": "wc card <on|off|scene <key|list>>"
         },
         {
           "name": "sticky",
@@ -4979,7 +4979,7 @@ window.TWENTYFIVE_DOCS = {
         "am"
       ],
       "description": "Configure the 14-filter AutoMod, Discord Native AutoMod & Anti-Raid shield (setup, status, toggle, preset, badword, whitelist, strikes, sync, badge, config).",
-      "details": "Full AutoMod & Anti-Raid suite:\n• `am setup` — Open interactive multi-select AutoMod wizard\n• `am status` — View all 14 filters, thresholds, badwords, native rules & exemptions\n• `am toggle <filter|all> <on|off>` — Toggle filter(s)\n• `am preset <chill|standard|strict>` — Apply a security preset\n• `am badword <+|-> <word1> [word2 ...] | list` — Manage blocked words\n• `am regex <+|-> <pattern> | list` — Manage custom regex filters\n• `am whitelist <+|-> <@role|#ch|domain> | list` — Manage exemptions\n• `am strikes <@user|id> [reset]` — View or reset AutoMod strikes\n• `am antinuke <on|off|status|threshold <4-20>|wl +|- <@user|@role>>` — Real-time Anti-Nuke Kill Switch\n• `am sync [clear|auto <on|off>|all]` — Sync up to 10/10 Discord Native 0ms AutoMod rules\n• `am badge` — View active Discord Native AutoMod rules & Uses AutoMod badge progress\n• `am config <key> <value>` — Tune thresholds (spamMaxMsgs, maxMentions, capsPercent, raidJoinCount, raidAction, newAccountHours, newAccountAction)",
+      "details": "Full AutoMod & Anti-Raid suite:\n• `am setup` — Open interactive multi-select AutoMod wizard\n• `am status` — View all 14 filters, thresholds, badwords, native rules & exemptions\n• `am toggle <filter|all> <on|off>` — Toggle filter(s)\n• `am preset <chill|standard|strict>` — Apply a security preset\n• `am badword <+|-> <word1> [word2 ...] | list` — Manage blocked words\n• `am regex <+|-> <pattern> | list` — Manage custom regex filters\n• `am whitelist <+|-> <@user|@role|#ch|domain> | list` — Manage exemptions (users, roles, channels, domains)\n• `am strikes <@user|id> [reset]` — View or reset AutoMod strikes\n• `am antinuke <on|off|status|threshold <4-20>|wl +|- <@user|@role>>` — Real-time Anti-Nuke Kill Switch\n• `am sync [clear|auto <on|off>|all]` — Sync up to 10/10 Discord Native 0ms AutoMod rules\n• `am badge` — View active Discord Native AutoMod rules & Uses AutoMod badge progress\n• `am config <key> <value>` — Tune thresholds (spamMaxMsgs, maxMentions, capsPercent, raidJoinCount, raidAction, newAccountHours, newAccountAction)",
       "usage": "<setup|status|toggle|preset|badword|whitelist|strikes|sync|badge|config> ...",
       "normalizedUsage": "<setup|status|toggle|preset|badword|whitelist|strikes|sync|badge|config> ...",
       "examples": [
@@ -5050,10 +5050,10 @@ window.TWENTYFIVE_DOCS = {
         {
           "name": "whitelist",
           "aliases": [],
-          "usage": "<+|-> <@role|#ch|domain> | list",
-          "description": "Manage exemptions",
+          "usage": "<+|-> <@user|@role|#ch|domain> | list",
+          "description": "Manage exemptions (users, roles, channels, domains)",
           "permissions": null,
-          "example": "am whitelist <+|-> <@role|#ch|domain> | list"
+          "example": "am whitelist <+|-> <@user|@role|#ch|domain> | list"
         },
         {
           "name": "strikes",
