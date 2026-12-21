@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>twentyFive — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for the twentyFive Discord bot (twentyFive#2525): what data is stored in SQLite, transient processing, third-party services, and deletion rights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="docs-sidebar" aria-label="Privacy navigation">
+      <div class="sidebar-group">
+        <div class="sidebar-heading">Privacy Policy</div>
+        <a class="sidebar-item active" href="#overview"><span class="sidebar-item-left"><span>🔒</span><span class="sidebar-item-label">Overview</span></span></a>
+        <a class="sidebar-item" href="#stored-data"><span class="sidebar-item-left"><span>🗄️</span><span class="sidebar-item-label">Data We Store</span></span></a>
+        <a class="sidebar-item" href="#transient"><span class="sidebar-item-left"><span>⚡</span><span class="sidebar-item-label">Transient Processing</span></span></a>
+        <a class="sidebar-item" href="#third-parties"><span class="sidebar-item-left"><span>🔗</span><span class="sidebar-item-label">Third-Party Services</span></span></a>
+        <a class="sidebar-item" href="#retention"><span class="sidebar-item-left"><span>🧹</span><span class="sidebar-item-label">Retention &amp; Deletion</span></span></a>
+        <a class="sidebar-item" href="#children-updates"><span class="sidebar-item-left"><span>📋</span><span class="sidebar-item-label">Age &amp; Policy Updates</span></span></a>
+        <a class="sidebar-item" href="#contact"><span class="sidebar-item-left"><span>📬</span><span class="sidebar-item-label">Contact</span></span></a>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-heading">Documentation</div>
+        <a class="sidebar-item" href="./index.html"><span class="sidebar-item-left"><span>⚡</span><span class="sidebar-item-label">Overview &amp; Modules</span></span></a>
+        <a class="sidebar-item" href="./commands.html"><span class="sidebar-item-left"><span>⌨️</span><span class="sidebar-item-label">Commands Directory</span></span></a>
+        <a class="sidebar-item" href="./terms.html"><span class="sidebar-item-left"><span>📜</span><span class="sidebar-item-label">Terms of Service</span></span></a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="top">
+        <div class="eyebrow">TWENTYFIVE // PRIVACY</div>
+        <h1>Privacy Policy</h1>
+        <p>
+          This Privacy Policy explains what information the <strong>twentyFive</strong> Discord application
+          (<code>twentyFive#2525</code>, Application ID <code>484480272281239554</code>) collects, how it is processed and stored,
+          and how you can request deletion of your data.
+        </p>
+        <div class="pill-row">
+          <span class="pill pill-cyan">Effective: December 21, 2026</span>
+          <span class="pill pill-green">Last Updated: December 21, 2026</span>
+          <a class="pill pill-purple" href="./terms.html">Read Terms of Service →</a>
+        </div>
+      </section>
+
+      <section class="doc-section" id="overview">
+        <h2>🔒 1. Overview</h2>
+        <div class="panel">
+          <p>
+            twentyFive is operated by <strong>Jerated</strong>. We collect only the minimum data required to deliver the features
+            you or a server administrator enable. We <strong>never sell</strong> user data, display third-party ads, or build marketing profiles.
+          </p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="stored-data">
+        <h2>🗄️ 2. Data We Store (SQLite Database)</h2>
+        <p class="lead">Persistent application data is stored in a local SQLite database strictly to power bot functionality:</p>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>What Is Stored</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Discord Identifiers</strong></td>
+              <td>User IDs, Server (Guild) IDs, Channel IDs, Role IDs, and cached usernames/display names.</td>
+              <td>Core scoping, leaderboards, Crews, and Big-Win Hall of Fame attribution.</td>
+            </tr>
+            <tr>
+              <td><strong>Levels, Profiles &amp; Arcade</strong></td>
+              <td>Server &amp; Global XP/levels, unlocked profile cards/backgrounds/badges, virtual Arcade Chips, game stats, daily quests, Arcade Pass tiers, Crew memberships/war scores, and Top.gg vote streaks/reminder preferences.</td>
+              <td>Leveling curves, customization, virtual arcade games, rankings, and opt-in vote reminders.</td>
+            </tr>
+            <tr>
+              <td><strong>User-Configured Tools</strong></td>
+              <td>Reminders, AFK status/messages, custom user highlights/triggers, birthday/timezone settings (only if set by you), and custom server tags/aliases.</td>
+              <td>Delivering reminders, AFK replies, highlight pings, and server shortcuts you explicitly create.</td>
+            </tr>
+            <tr>
+              <td><strong>Server Config &amp; Moderation</strong></td>
+              <td>Enabled/disabled modules, custom prefixes, AutoMod rule mappings, Fake Permissions, welcome/log/starboard/ticket channel IDs, and moderation cases/warnings/strikes.</td>
+              <td>Running server settings, access control, logging, and staff moderation workflows.</td>
+            </tr>
+            <tr>
+              <td><strong>Voice Activity Totals</strong></td>
+              <td>Aggregated total/weekly voice minutes and frequent hangout partner User IDs.</td>
+              <td>Powering <code>!vcstats</code>. No voice audio is ever recorded or stored.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc-section" id="transient">
+        <h2>⚡ 3. Transient / In-Memory Processing (Not Permanently Stored)</h2>
+        <div class="panel">
+          <ul class="module-list" style="margin-bottom:0;">
+            <li><strong>Message Content:</strong> Message text is inspected transiently in-memory only for prefix commands, AutoMod/anti-spam/auto-responder checks, Starboard/Quote rendering, AI Studio prompts (only when explicitly invoked by a user), and chat XP anti-spam validation. Chat messages are <strong>not</strong> permanently logged or sold.</li>
+            <li><strong>Presence Status:</strong> Discord presence/activity status is checked transiently to power opt-in <code>!statusrole</code> and <code>!pulse</code> features. No historical presence timeline is stored.</li>
+            <li><strong>Voice Audio:</strong> Music playback is streamed into voice channels through Lavalink nodes. twentyFive never listens to, records, transcribes, or stores user voice audio.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="doc-section" id="third-parties">
+        <h2>🔗 4. Third-Party Services</h2>
+        <div class="panel">
+          <p style="margin-bottom:10px;">
+            We do not share or sell data to advertisers or data brokers. Data is transmitted only when necessary to operate specific features:
+          </p>
+          <ul class="module-list" style="margin-bottom:0;">
+            <li><strong>Discord API:</strong> Required for core messaging, interactions, moderation, and AutoMod functionality.</li>
+            <li><strong>Lavalink Music Nodes:</strong> Receives track search queries or URLs only when you run music commands.</li>
+            <li><strong>Configured AI Provider:</strong> Receives only the prompt/context you explicitly submit when invoking an AI Studio command, solely to generate your requested response.</li>
+            <li><strong>Top.gg:</strong> Optional vote webhook verification (User ID &amp; vote event) if you choose to vote for twentyFive on Top.gg.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="doc-section" id="retention">
+        <h2>🧹 5. Data Retention &amp; Your Deletion Rights</h2>
+        <div class="panel">
+          <ul class="module-list" style="margin-bottom:0;">
+            <li><strong>Server controls:</strong> Server administrators can disable modules or clear server configuration at any time. Removing twentyFive from a server immediately stops all new data collection for that server.</li>
+            <li><strong>User &amp; server deletion requests:</strong> Any user or server owner may request complete deletion of their stored profile, XP, Arcade economy, reminders, or server configuration records. Verified requests are processed within <strong>14 days</strong>.</li>
+            <li><strong>How to request deletion:</strong> Contact <code>@jere.com</code> on Discord or open an issue at <a href="https://github.com/Jerated/twentyFive-docs/issues" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">github.com/Jerated/twentyFive-docs/issues</a> with your Discord User ID or Server ID.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="doc-section" id="children-updates">
+        <h2>📋 6. Children’s Privacy &amp; Policy Updates</h2>
+        <div class="panel">
+          <p style="margin-bottom:10px;">
+            twentyFive follows Discord’s minimum age requirements (13 years old, or higher where required by local law).
+            We do not knowingly collect data from anyone under the minimum age required to hold a Discord account.
+          </p>
+          <p>
+            If we make material changes to how data is collected or used, we will update the <strong>Last Updated</strong> date at the top of this page.
+          </p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="contact">
+        <h2>📬 7. Contact</h2>
+        <div class="panel">
+          <p style="margin-bottom:10px;">
+            For privacy questions, data exports, or deletion requests, please reach out via:
+          </p>
+          <ul class="module-list" style="margin-bottom:0;">
+            <li><strong>Discord:</strong> <code>@jere.com</code></li>
+            <li><strong>GitHub Issues:</strong> <a href="https://github.com/Jerated/twentyFive-docs/issues" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">github.com/Jerated/twentyFive-docs/issues</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>twentyFive Privacy Policy · Effective December 21, 2026</span>
+        <span>
+          <a href="./index.html">Overview</a> ·
+          <a href="./commands.html">Commands</a> ·
+          <a href="./terms.html">Terms of Service</a> ·
+          <a href="https://github.com/Jerated/twentyFive-docs" target="_blank" rel="noopener">GitHub</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./assets/data.js"></script>
+  <script src="./assets/shared.js"></script>
+  <script>
+    (function () {
+      const T = window.TFDocs;
+      T.renderTopbar('privacy');
+
+      document.querySelectorAll('.sidebar-item').forEach((a) => {
+        a.addEventListener('click', () => document.querySelector('.sidebar')?.classList.remove('open'));
+      });
+    })();
+  </script>
+</body>
+</html>
