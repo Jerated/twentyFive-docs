@@ -29,7 +29,7 @@ window.TWENTYFIVE_DOCS = {
       "highlights": [
         "Interactive Command Center (`help`) with live module switcher and subcommand lookup",
         "Custom server command shortcuts (`alias`) with preset arguments & built-in shadowing protection",
-        "Bleed-style Fake Permissions (`fakeperm`) powered by our 6-tier permission hierarchy",
+        "Fake Permissions (`fakeperm`) powered by a 5-tier server access hierarchy",
         "Top.gg voting hub (`vote`) with streak crates and 12h 1.25x XP Boost tracking"
       ],
       "commandCount": 12,
@@ -74,7 +74,7 @@ window.TWENTYFIVE_DOCS = {
       "group": "Levels & Social",
       "highlights": [
         "Decoupled Server XP and prestigious Global XP curves (Server L100 lands around Global L28–31)",
-        "Obsidian Studio `profile` and `rank` cards with customizable themes, avatar frames, patterns & titles",
+        "Custom pixel-art `profile` and `rank` cards with unlockable backgrounds, themes, badges & titles",
         "Server-specific Level Role Rewards (stack or replace mode) with rejoin auto-restore",
         "Crews (`crew`), peer Vouches (`vouch`), collectible Badges (`badges`) & Anti-AFK Voice XP (`vcstats`)"
       ],
@@ -142,9 +142,9 @@ window.TWENTYFIVE_DOCS = {
       "description": "Server & user info, avatars, banners, roles, and bot stats.",
       "group": "Community & QoL",
       "highlights": [
-        "Obsidian Studio Quote Cards (`quote` + User-Installable `Quote This` context menu anywhere)",
+        "Pixel-art Quote Cards (`quote` + User-Installable `Quote This` context menu anywhere)",
         "Deleted & edited message sniper (`snipe`, `editsnipe`, `snipe clear`) with 6h TTL cache",
-        "Bleed-inspired server lookups: `firstmessage`, `membercount`, `inrole`, `userinfo`, `serverinfo`",
+        "Fast server lookups: `firstmessage`, `membercount`, `inrole`, `userinfo`, `serverinfo`",
         "User-Install tools (`avatar`, `banner`, `timestamp`, `quote`, `userinfo`) work in DMs & any server"
       ],
       "commandCount": 11,
@@ -188,7 +188,7 @@ window.TWENTYFIVE_DOCS = {
       "description": "Welcome cards, auto-roles, sticky roles, and verify gate.",
       "group": "Community & QoL",
       "highlights": [
-        "Obsidian Studio Welcome & Leave PNG banner cards toggleable via `welcome card on|off`",
+        "Custom pixel-art Welcome & Leave PNG banner cards toggleable via `welcome card on|off`",
         "Separate human & bot auto-roles plus hardened Sticky Roles restoration on rejoin",
         "One-click Member Verification Gate (`welcome verify`) with optional minimum account age",
         "Interactive Components V2 setup wizard (`welcome setup`)"
@@ -343,7 +343,7 @@ window.TWENTYFIVE_DOCS = {
       "description": "Bans, kicks, timeouts, warnings, cleanup, and mod logs.",
       "group": "Moderation & Security",
       "highlights": [
-        "Instant Bleed-style actions: `lock`, `unlock`, `ban`, `kick`, `mute`, `warn`, `clear`, `slowmode`",
+        "Fast moderation actions: `lock`, `unlock`, `ban`, `kick`, `mute`, `warn`, `clear`, `slowmode`",
         "Emergency `stripstaff` command to neutralize compromised staff accounts immediately",
         "Numbered mod case history (`case`), reversible `undo` integration, and member reports (`report`)"
       ],
@@ -2730,7 +2730,7 @@ window.TWENTYFIVE_DOCS = {
       "aliases": [
         "qt"
       ],
-      "description": "Generate an Obsidian Studio quote card PNG from any reply or custom text.",
+      "description": "Generate a custom pixel-art quote card PNG from any reply or custom text.",
       "details": "",
       "usage": "[reply | @user <text>]",
       "normalizedUsage": "[reply | <member> <text>]",
@@ -3452,7 +3452,7 @@ window.TWENTYFIVE_DOCS = {
         "wc"
       ],
       "description": "Configure welcome cards, auto-roles, sticky roles, and member verification.",
-      "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc farewell <#channel|default|off>` — Set a separate farewell channel\n• `wc banmsg <on|off|channel <#ch|default>|<text>>` — Ban announcement message\n• `wc delay <duration|off>` — Delay human auto-role (e.g. `5m`, `1h`, `1d`)\n• `wc card <on|off>` — Toggle Obsidian Studio PNG welcome/leave banner cards\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc captcha <#channel> <@role> [minAgeDays]` — Post a BREWSKIS pixel-art CAPTCHA gate\n• `wc test` — Preview the welcome card in this channel",
+      "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc farewell <#channel|default|off>` — Set a separate farewell channel\n• `wc banmsg <on|off|channel <#ch|default>|<text>>` — Ban announcement message\n• `wc delay <duration|off>` — Delay human auto-role (e.g. `5m`, `1h`, `1d`)\n• `wc card <on|off>` — Toggle custom pixel-art PNG welcome/leave banner cards\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc captcha <#channel> <@role> [minAgeDays]` — Post a pixel-art CAPTCHA verification gate\n• `wc test` — Preview the welcome card in this channel",
       "usage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|captcha|test> [value]",
       "normalizedUsage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|captcha|test> [value]",
       "examples": [
@@ -3525,7 +3525,7 @@ window.TWENTYFIVE_DOCS = {
           "name": "card",
           "aliases": [],
           "usage": "<on|off>",
-          "description": "Toggle Obsidian Studio PNG welcome/leave banner cards",
+          "description": "Toggle custom pixel-art PNG welcome/leave banner cards",
           "permissions": null,
           "example": "wc card <on|off>"
         },
@@ -3549,7 +3549,7 @@ window.TWENTYFIVE_DOCS = {
           "name": "captcha",
           "aliases": [],
           "usage": "<#channel> <@role> [minAgeDays]",
-          "description": "Post a BREWSKIS pixel-art CAPTCHA gate",
+          "description": "Post a pixel-art CAPTCHA verification gate",
           "permissions": null,
           "example": "wc captcha <#channel> <@role> [minAgeDays]"
         },
@@ -4878,7 +4878,7 @@ window.TWENTYFIVE_DOCS = {
         "an",
         "nukeguard"
       ],
-      "description": "Wick-grade security suite: Anti-Nuke (10 modules), Quarantine, Panic Mode, Join-Gate Firewall, Heat Meter & Security Audit.",
+      "description": "Full-spectrum security suite: Anti-Nuke (10 modules), Quarantine, Panic Mode, Join-Gate Firewall, Heat Meter & Security Audit.",
       "details": "Owner / Trusted Anti-Nuke Admin only:\n• `an` / `an status` — Open the Anti-Nuke security dashboard\n• `an audit` — Run a 0–100 Server Security Health Audit with exact fixes\n• `an on` / `an off` — Toggle the Anti-Nuke Kill Switch\n• `an punishment <strip|quarantine|kick|ban>` — Choose automatic punishment\n• `an threshold <1-15> [windowSec]` — Set trigger limit & window\n• `an module <key|all> <on|off>` — Toggle protections (`channel`, `role`, `ban`, `kick`, `webhook`, `emoji`, `botadd`, `vanity`, `perms`, `baseperm`)\n• `an quarantine <@user|list> [reason]` / `an unquarantine <@user>` — Isolate or release members\n• `an panic <on|off|status> [reason]` — Emergency full-server lockdown + auto-quarantine\n• `an joingate <status|minage|noavatar|badname|action>` — Firewall for new joiners\n• `an heatmap` — Live message-heat & join-velocity monitor\n• `an wl <add|remove|list> [@user|@role]` — Manage whitelisted users & roles\n• `an admin <add|remove|list> [@user]` — Server Owner: delegate Anti-Nuke admins",
       "usage": "[status|audit|on|off|punishment|threshold|module|quarantine|unquarantine|panic|joingate|heatmap|wl|admin] [...]",
       "normalizedUsage": "[status|audit|on|off|punishment|threshold|module|quarantine|unquarantine|panic|joingate|heatmap|wl|admin] [...]",
@@ -5456,7 +5456,7 @@ window.TWENTYFIVE_DOCS = {
         "msetup",
         "mcfg"
       ],
-      "description": "Configure Moderation Log, custom invoke scripts, and Bleed-style moderation tools.",
+      "description": "Configure Moderation Log, custom invoke scripts, and moderation tools.",
       "details": "• `mod setup` — Open the interactive Moderation setup wizard\n• `mod invoke <action> <channel|dm|view|reset> [script]` — Custom Bleed `$v` punishment templates\n• `mod jail|unjail|imute|rmute|hardban|forcenick ...` — Quick access to advanced moderation actions",
       "usage": "[setup | invoke <action> <channel|dm|view|reset> [script] | jail | unjail | imute | rmute | hardban | forcenick]",
       "normalizedUsage": "[setup | invoke <action> <channel|dm|view|reset> [script] | jail | unjail | imute | rmute | hardban | forcenick]",
@@ -5858,7 +5858,7 @@ window.TWENTYFIVE_DOCS = {
       "type": "Message",
       "userInstall": true,
       "moduleId": "utility",
-      "description": "Turn any message into an Obsidian Studio Quote Card PNG (works everywhere via User Install)."
+      "description": "Turn any message into a custom pixel-art Quote Card PNG (works everywhere via User Install)."
     }
   ]
 };

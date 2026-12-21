@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>twentyFive — Dummy Guide (Start Here!)</title>
-  <meta name="description" content="Zero-experience beginner guide to using twentyFive Discord bot: how to read commands, 5-minute server owner setup, Wick-grade security, arcade games, music, AI, and troubleshooting." />
+  <meta name="description" content="Zero-experience beginner guide to using twentyFive Discord bot: how to read commands, 5-minute server owner setup, Anti-Raid security, arcade games, music, AI, and troubleshooting." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -106,7 +106,7 @@
           <div class="panel">
             <div class="step-badge">4</div>
             <h3>Safe Role Panels</h3>
-            <p style="margin-bottom:10px;">Post buttons or dropdowns with Carl-bot-grade modes: <code>unique</code>, <code>verify</code>, <code>reversed</code>, <code>binding</code>, <code>limit:N</code>, <code>temp:24h</code>.</p>
+            <p style="margin-bottom:10px;">Post buttons or dropdowns with advanced self-assign modes: <code>unique</code>, <code>verify</code>, <code>reversed</code>, <code>binding</code>, <code>limit:N</code>, <code>temp:24h</code>.</p>
             <div class="syntax-box"><code data-dyn="rl panel unique Colors | @Red @Blue @Green">!rl panel unique Colors | @Red @Blue @Green</code><button class="copy-btn" data-copy-dyn="rl panel unique Colors | @Red @Blue @Green">Copy</button></div>
           </div>
           <div class="panel">
@@ -121,12 +121,18 @@
             <p style="margin-bottom:10px;">Launch one-click ticket setup and save a weekly server backup snapshot just in case.</p>
             <div class="syntax-box"><code data-dyn="sbk create launch-backup">!sbk create launch-backup</code><button class="copy-btn" data-copy-dyn="sbk create launch-backup">Copy</button></div>
           </div>
+          <div class="panel">
+            <div class="step-badge">💡</div>
+            <h3>How Staff Permissions Work (No Admin Needed)</h3>
+            <p style="margin-bottom:10px;">Give moderators bot-only powers (like banning or clearing chat) <em>without</em> handing out risky native Discord permissions.</p>
+            <div class="syntax-box"><code data-dyn="fakeperm add @Mod ban_members">!fakeperm add @Mod ban_members</code><button class="copy-btn" data-copy-dyn="fakeperm add @Mod ban_members">Copy</button></div>
+          </div>
         </div>
       </section>
 
       <section class="doc-section" id="security">
-        <h2>🛡️ Raid-Proof Your Server (Wick-Grade Security)</h2>
-        <p class="lead">Everything Wick charges or gates behind complex dashboards works right inside Discord — completely free:</p>
+        <h2>🛡️ Raid-Proof Your Server</h2>
+        <p class="lead">Protect your community from raids, scam bots, and rogue staff right inside Discord — completely free:</p>
         <div class="grid-3">
           <div class="panel">
             <h3>1. Enable Anti-Nuke</h3>
@@ -135,7 +141,7 @@
           </div>
           <div class="panel">
             <h3>2. Pixel CAPTCHA Gate</h3>
-            <p style="margin-bottom:10px;">Stops bot/token raids cold with a BREWSKIS pixel-art human check image + optional account age rule.</p>
+            <p style="margin-bottom:10px;">Stops bot/token raids cold with a custom pixel-art human check image + optional account age rule.</p>
             <div class="syntax-box"><code data-dyn="wc captcha #verify @Member 3">!wc captcha #verify @Member 3</code><button class="copy-btn" data-copy-dyn="wc captcha #verify @Member 3">Copy</button></div>
           </div>
           <div class="panel">

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>twentyFive — Docs &amp; Modules Guide</title>
-  <meta name="description" content="Official documentation for twentyFive Discord bot: modular architecture, Bleed-inspired command syntax, Arcade, AI Studio, Music, Fake Permissions, and QoL tools." />
+  <meta name="description" content="Official documentation for twentyFive Discord bot: modular features, clean command syntax, Arcade games, AI Studio, Music & Auto-Spotify tracking, Anti-Nuke security, and Fake Permissions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -39,9 +39,9 @@
         <div class="eyebrow">TWENTYFIVE // DOCS V2</div>
         <h1>The modular Discord bot built for speed, style &amp; chaos.</h1>
         <p>
-          BREWSKIS 16-bit pixel visuals, Bleed-inspired prefix &amp; slash syntax, Carl-bot role &amp; TagScript power,
-          Wick-grade Anti-Nuke / Quarantine / Pixel CAPTCHA / Panic Mode security, 25 Arcade games, AI Studio,
-          Lavalink music, Free Auto-Spotify &amp; ListenBrainz scrobbling, and everyday QoL — zero paywalls.
+          Custom 16-bit pixel visuals, clean prefix &amp; slash syntax, advanced role panels &amp; TagScript-lite triggers,
+          Anti-Nuke / Quarantine / Pixel CAPTCHA / Panic Mode security, 25 Arcade games, AI Studio,
+          Music with free Auto-Spotify &amp; ListenBrainz tracking, and everyday server tools — zero paywalls.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="./guide.html">Read Dummy Guide →</a>
@@ -64,7 +64,7 @@
           <div class="panel">
             <div class="step-badge">2</div>
             <h3>Welcome &amp; Chat Drops</h3>
-            <p style="margin-bottom:10px;">Turn on Obsidian Studio Welcome PNG banners and live activity drops.</p>
+            <p style="margin-bottom:10px;">Turn on custom pixel-art Welcome PNG banners and live chat drops.</p>
             <div class="syntax-box"><code data-dyn="welcome setup">!welcome setup</code><button class="copy-btn" data-copy-dyn="welcome setup">Copy</button></div>
           </div>
           <div class="panel">
@@ -79,7 +79,7 @@
       <section class="doc-section" id="syntax">
         <h2>⌨️ Command Syntax Guide</h2>
         <p class="lead">
-          twentyFive follows a consistent Bleed-inspired grammar across every prefix command and slash command. Toggle your preferred prefix in the top bar (<code>!</code>, <code>,</code>, <code>.</code>, or <code>/</code>) and every example updates live.
+          twentyFive follows a consistent, easy-to-remember grammar across every prefix command and slash command. Toggle your preferred prefix in the top bar (<code>!</code>, <code>,</code>, <code>.</code>, or <code>/</code>) and every example updates live.
         </p>
 
         <div class="panel" style="margin-bottom:16px;">
@@ -136,17 +136,16 @@
       </section>
 
       <section class="doc-section" id="permissions">
-        <h2>🛡️ Fake Permissions &amp; 6-Tier Access Control</h2>
+        <h2>🛡️ Fake Permissions &amp; 5-Tier Server Access</h2>
         <p class="lead">
           Never hand out risky native Discord Administrator perms to trial staff again. Use <code id="fp-inline">!fakeperm add &lt;role&gt; &lt;perm&gt;</code> to grant strictly bot-enforced powers evaluated in this exact priority order:
         </p>
         <div class="tier-list" style="margin-bottom:16px;">
-          <div class="tier-row"><span class="tier-num">TIER 1</span><span><strong>Bot Owner / Bot Admin</strong> — Unrestricted global maintenance access.</span></div>
-          <div class="tier-row"><span class="tier-num">TIER 2</span><span><strong>Server Owner</strong> — Full access to every enabled command in their guild.</span></div>
-          <div class="tier-row"><span class="tier-num">TIER 3</span><span><strong>Explicit User Override</strong> — Per-user allow/deny rules (<code>command &gt; module &gt; all</code>).</span></div>
-          <div class="tier-row"><span class="tier-num">TIER 4</span><span><strong>Explicit Channel Rule</strong> — Lock or allow commands in specific channels.</span></div>
-          <div class="tier-row"><span class="tier-num">TIER 5</span><span><strong>Role Override (Fake Permissions)</strong> — Highest role position wins; powers <code>fakeperm</code>.</span></div>
-          <div class="tier-row"><span class="tier-num">TIER 6</span><span><strong>Native Discord Permissions</strong> — Default fallback using standard Discord role flags.</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 1</span><span><strong>Server Owner</strong> — Full access to every enabled command in your server.</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 2</span><span><strong>User Override</strong> — Per-member allow/deny rules (<code>command &gt; module &gt; all</code>).</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 3</span><span><strong>Channel Rule</strong> — Lock or allow commands in specific channels.</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 4</span><span><strong>Role Override (Fake Permissions)</strong> — Highest role position wins; powers <code>fakeperm</code>.</span></div>
+          <div class="tier-row"><span class="tier-num">TIER 5</span><span><strong>Discord Role Permissions</strong> — Default fallback using standard Discord role permissions.</span></div>
         </div>
         <div class="pill-row">
           <span class="pill pill-cyan">ban_members</span>
@@ -178,7 +177,7 @@
         <h2>🗳️ Top.gg Voting &amp; Perks</h2>
         <p class="lead">Support twentyFive every 12 hours to unlock instant Arcade chips, stacking XP boosts, and weekly streak crates.</p>
         <div class="grid-3">
-          <div class="panel"><h3>+500 Arcade Chips</h3><p>Delivered automatically whenever the optional Top.gg webhook listener is enabled (<code>TOPGG_WEBHOOK_AUTH</code>).</p></div>
+          <div class="panel"><h3>+500 Arcade Chips</h3><p>Delivered automatically to your wallet right after your Top.gg vote goes through.</p></div>
           <div class="panel"><h3>12h 1.25× XP Boost</h3><p>Stacks cleanly with your daily streak and VIP tier across both Server and Global XP curves.</p></div>
           <div class="panel"><h3>7-Day Streak Crate</h3><p>Hit 7 consecutive votes to crack a bonus <strong>+1,500 Chips</strong> crate automatically.</p></div>
         </div>
