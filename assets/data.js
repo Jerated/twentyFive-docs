@@ -17,7 +17,7 @@ window.TWENTYFIVE_DOCS = {
     "slashCommands": 100,
     "contextMenus": 7,
     "userInstallApps": 21,
-    "subcommandTotal": 243
+    "subcommandTotal": 241
   },
   "modules": [
     {
@@ -749,8 +749,8 @@ window.TWENTYFIVE_DOCS = {
         "perms",
         "permissions"
       ],
-      "description": "Manage custom 6-tier bot permissions (allow, deny, preset, reset, list, check).",
-      "details": "**6-Tier Permission Order (highest priority wins):**\n1. **Bot Owner / Bot Admin** — Unrestricted access\n2. **Server Owner** — Full access to all enabled commands\n3. **User Override** — Per-user allow/deny\n4. **Channel Rule** — Per-channel allow/deny\n5. **Role Override** — Per-role allow/deny (highest role wins)\n6. **Discord Default** — Standard Discord permissions\n\n**Subcommands:**\n• `perm allow <@role|@user|#ch> <cmd|module|all>` — Grant access\n• `perm deny <@role|@user|#ch> <cmd|module|all>` — Block access\n• `perm preset <@role> <trialmod|moderator|manager|admin>` — Apply staff tier\n• `perm reset <@role|@user|#ch|all> [scope]` — Clear custom rules\n• `perm list [@role|@user|#ch]` — View active custom rules\n• `perm check <@user> <command> [#ch]` — Debug why a user can/cannot run a command",
+      "description": "Manage custom 5-tier server bot permissions (allow, deny, preset, reset, list, check).",
+      "details": "**5-Tier Server Permission Order (highest priority wins):**\n1. **Server Owner** — Full access to all enabled commands\n2. **User Override** — Per-user allow/deny\n3. **Channel Rule** — Per-channel allow/deny\n4. **Role Override** — Per-role allow/deny (highest role wins)\n5. **Discord Default** — Standard Discord permissions\n\n**Subcommands:**\n• `perm allow <@role|@user|#ch> <cmd|module|all>` — Grant access\n• `perm deny <@role|@user|#ch> <cmd|module|all>` — Block access\n• `perm preset <@role> <trialmod|moderator|manager|admin>` — Apply staff tier\n• `perm reset <@role|@user|#ch|all> [scope]` — Clear custom rules\n• `perm list [@role|@user|#ch]` — View active custom rules\n• `perm check <@user> <command> [#ch]` — Debug why a user can/cannot run a command",
       "usage": "<allow|deny|preset|reset|list|check> ...",
       "normalizedUsage": "<allow|deny|preset|reset|list|check> ...",
       "examples": [
@@ -1312,9 +1312,9 @@ window.TWENTYFIVE_DOCS = {
         "achievements"
       ],
       "description": "Browse all 16 collectible Profile Badges and pin up to 6 on your Profile Card.",
-      "details": "• `badges [@user]` — View unlocked & locked collectible badges and pin up to 6\n• `badges grant @user <badgeId>` — Bot Owner only: manually grant a badge\n• `badges revoke @user <badgeId>` — Bot Owner only: revoke a badge",
-      "usage": "[@user | grant @user <id> | revoke @user <id>]",
-      "normalizedUsage": "[<member> | grant <member> <id> | revoke <member> <id>]",
+      "details": "• `badges [@user]` — View unlocked & locked collectible badges and pin up to 6 on your Profile Card",
+      "usage": "[@user]",
+      "normalizedUsage": "[<member>]",
       "examples": [
         "badges",
         "badges @user"
@@ -1328,24 +1328,7 @@ window.TWENTYFIVE_DOCS = {
       "hasSlash": true,
       "userInstall": true,
       "interactive": true,
-      "subcommands": [
-        {
-          "name": "grant",
-          "aliases": [],
-          "usage": "@user <badgeId>",
-          "description": "Bot Owner only: manually grant a badge",
-          "permissions": null,
-          "example": "badges grant @user <badgeId>"
-        },
-        {
-          "name": "revoke",
-          "aliases": [],
-          "usage": "@user <badgeId>",
-          "description": "Bot Owner only: revoke a badge",
-          "permissions": null,
-          "example": "badges revoke @user <badgeId>"
-        }
-      ]
+      "subcommands": []
     },
     {
       "name": "crew",
