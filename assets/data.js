@@ -1969,14 +1969,14 @@ window.TWENTYFIVE_DOCS = {
         "afx",
         "flt"
       ],
-      "description": "Apply customizable audio effects (e.g. !eq bassboost 150, !eq nightcore 120, !eq off).",
+      "description": "Open the interactive audio filter menu or apply one directly (e.g. !eq bassboost 150).",
       "details": "",
-      "usage": "<off|bassboost|nightcore|slowed|8d|vaporwave|karaoke> [25-200]",
-      "normalizedUsage": "<off|bassboost|nightcore|slowed|8d|vaporwave|karaoke> [25-200]",
+      "usage": "[off|bassboost|nightcore|slowed|8d|vaporwave|karaoke] [25-200]",
+      "normalizedUsage": "[off|bassboost|nightcore|slowed|8d|vaporwave|karaoke] [25-200]",
       "examples": [
+        "eq",
         "eq bassboost 150",
         "eq nightcore 120",
-        "eq slowed 80",
         "eq off"
       ],
       "permissions": [
@@ -1987,7 +1987,7 @@ window.TWENTYFIVE_DOCS = {
       "cooldown": 3,
       "hasSlash": true,
       "userInstall": false,
-      "interactive": false,
+      "interactive": true,
       "subcommands": []
     },
     {
