@@ -17,7 +17,7 @@ window.TWENTYFIVE_DOCS = {
     "slashCommands": 100,
     "contextMenus": 7,
     "userInstallApps": 21,
-    "subcommandTotal": 241
+    "subcommandTotal": 242
   },
   "modules": [
     {
@@ -2944,15 +2944,17 @@ window.TWENTYFIVE_DOCS = {
         "boost",
         "br"
       ],
-      "description": "Server Booster custom personal role — pick your own role name, hex color & icon (auto-cleaned if boost ends).",
-      "details": "• `booster` — View your custom booster role & status\n• `booster name <name>` — Create or rename your custom booster role\n• `booster color <#hex>` — Set your custom role hex color (`booster random` for aesthetic random!)\n• `booster icon <emoji|none>` — Set role icon (requires Server Boost Level 2+)\n• `booster share <@user>` / `unshare <@user>` — Share your booster role (max 2 friends)\n• `booster list` — View all active custom booster roles\n• `booster delete` — Delete your custom booster role\n• `booster toggle <on|off>` / `sharing <on|off>` — Admin: enable or disable features\n• `booster anchor <@role|off>` — Admin: keep booster roles below a specific anchor role",
+      "description": "Server Booster custom personal role — pick your own role name, solid/gradient/holo color & icon (auto-cleaned if boost ends).",
+      "details": "• `booster` — View your custom booster role & status\n• `booster name <name>` — Create or rename your custom booster role\n• `booster color <color|#hex|#c1 #c2|preset|holo>` — Set solid, 2-color gradient, or holographic color\n• `booster random [gradient]` — Pick an aesthetic random solid or gradient color\n• `booster icon <emoji|none>` — Set role icon (requires Server Boost Level 2+)\n• `booster share <@user>` / `unshare <@user>` — Share your booster role (max 2 friends)\n• `booster list` — View all active custom booster roles\n• `booster delete` — Delete your custom booster role\n• `booster toggle <on|off>` / `sharing <on|off>` — Admin: enable or disable features\n• `booster anchor <@role|off>` — Admin: keep booster roles below a specific anchor role",
       "usage": "[name|color|random|icon|share|unshare|list|delete|toggle|sharing|anchor] [value]",
       "normalizedUsage": "[name|color|random|icon|share|unshare|list|delete|toggle|sharing|anchor] [value]",
       "examples": [
         "booster",
         "booster name Night Owl",
         "booster color #38BDF8",
-        "booster delete"
+        "booster color #FF2A9D #00BAEC",
+        "booster color sunset",
+        "booster color holo"
       ],
       "permissions": [
         "Everyone"
@@ -2983,10 +2985,18 @@ window.TWENTYFIVE_DOCS = {
         {
           "name": "color",
           "aliases": [],
-          "usage": "<#hex>",
-          "description": "Set your custom role hex color (`booster random` for aesthetic random!)",
+          "usage": "<color|#hex|#c1 #c2|preset|holo>",
+          "description": "Set solid, 2-color gradient, or holographic color",
           "permissions": null,
-          "example": "booster color <#hex>"
+          "example": "booster color <color|#hex|#c1 #c2|preset|holo>"
+        },
+        {
+          "name": "random",
+          "aliases": [],
+          "usage": "[gradient]",
+          "description": "Pick an aesthetic random solid or gradient color",
+          "permissions": null,
+          "example": "booster random [gradient]"
         },
         {
           "name": "icon",
@@ -4432,12 +4442,15 @@ window.TWENTYFIVE_DOCS = {
         "rl"
       ],
       "description": "Manage roles (assign, create, delete, edit, color, all, list).",
-      "details": "Unified role manager (supports hex codes & named colors like `pastel red`, `dark blue`, `random`):\n• `rl [+|-] <@user|id> <@role|name>` — Add, remove, or toggle a role on a member\n• `rl create <name> [color <val>] [hoist <on|off>] [mentionable <on|off>]` — Create a role with properties\n• `rl delete <@role|id|name>` — Delete a role\n• `rl color <@role|id> <colorName|#hex|random|clear>` — Set role color\n• `rl edit <@role|id> <name|color|hoist|mentionable> <value>` — Edit a role property\n• `rl all [+|-] <@role|id> [humans|bots|all]` — Bulk assign/remove a role\n• `rl info <@role|id|name>` — Inspect a role (available to everyone)\n• `rl list` — Browse all server roles (available to everyone)",
+      "details": "Unified role manager (supports hex, named colors, 2-color gradients, presets & `holo`):\n• `rl [+|-] <@user|id> <@role|name>` — Add, remove, or toggle a role on a member\n• `rl create <name> [color <val>] [hoist <on|off>] [mentionable <on|off>]` — Create a role with properties\n• `rl delete <@role|id|name>` — Delete a role\n• `rl color <@role|id> <color|#hex|#c1 #c2|preset|holo|random|clear>` — Set solid, gradient, or holographic color\n• `rl edit <@role|id> <name|color|hoist|mentionable> <value>` — Edit a role property\n• `rl all [+|-] <@role|id> [humans|bots|all]` — Bulk assign/remove a role\n• `rl info <@role|id|name>` — Inspect a role (available to everyone)\n• `rl list` — Browse all server roles (available to everyone)",
       "usage": "<info|list|create|delete|color|edit|all|+|-|@user> ...",
       "normalizedUsage": "<info|list|create|delete|color|edit|all|+|-|<member>> ...",
       "examples": [
         "rl info @Moderator",
         "rl @User @VIP",
+        "rl color @VIP #FF2A9D #00BAEC",
+        "rl color @VIP sunset",
+        "rl color @VIP holo",
         "rl create VIP color pastel red hoist on mentionable off",
         "rl color @VIP pastel blue",
         "rl edit @VIP name Legend",
@@ -4475,10 +4488,10 @@ window.TWENTYFIVE_DOCS = {
         {
           "name": "color",
           "aliases": [],
-          "usage": "<@role|id> <colorName|#hex|random|clear>",
-          "description": "Set role color",
+          "usage": "<@role|id> <color|#hex|#c1 #c2|preset|holo|random|clear>",
+          "description": "Set solid, gradient, or holographic color",
           "permissions": null,
-          "example": "rl color <@role|id> <colorName|#hex|random|clear>"
+          "example": "rl color <@role|id> <color|#hex|#c1 #c2|preset|holo|random|clear>"
         },
         {
           "name": "edit",
