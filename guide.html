@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>twentyFive — Dummy Guide (Start Here!)</title>
+  <meta name="description" content="Zero-experience beginner guide to using twentyFive Discord bot: how to read commands, 5-minute server owner setup, Wick-grade security, arcade games, music, AI, and troubleshooting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="guide-sidebar" aria-label="Dummy guide sections">
+      <div class="sidebar-group">
+        <div class="sidebar-heading">Beginner Guide</div>
+        <a class="sidebar-item active" href="#start"><span class="sidebar-item-left"><span>👋</span><span class="sidebar-item-label">Start Here</span></span></a>
+        <a class="sidebar-item" href="#read"><span class="sidebar-item-left"><span>📖</span><span class="sidebar-item-label">How to Read Commands</span></span></a>
+        <a class="sidebar-item" href="#owner"><span class="sidebar-item-left"><span>🛠️</span><span class="sidebar-item-label">5-Min Server Setup</span></span></a>
+        <a class="sidebar-item" href="#security"><span class="sidebar-item-left"><span>🛡️</span><span class="sidebar-item-label">Anti-Raid &amp; Security</span></span></a>
+        <a class="sidebar-item" href="#fun"><span class="sidebar-item-left"><span>🎮</span><span class="sidebar-item-label">Games, Music &amp; AI</span></span></a>
+        <a class="sidebar-item" href="#faq"><span class="sidebar-item-left"><span>❓</span><span class="sidebar-item-label">Troubleshooting &amp; FAQ</span></span></a>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-heading">More Docs</div>
+        <a class="sidebar-item" href="./index.html"><span class="sidebar-item-left"><span>⚡</span><span class="sidebar-item-label">Overview &amp; Modules</span></span></a>
+        <a class="sidebar-item" href="./commands.html"><span class="sidebar-item-left"><span>⌨️</span><span class="sidebar-item-label">All Commands</span></span></a>
+        <a class="sidebar-item" href="./terms.html"><span class="sidebar-item-left"><span>📜</span><span class="sidebar-item-label">Terms</span></span></a>
+        <a class="sidebar-item" href="./privacy.html"><span class="sidebar-item-left"><span>🔒</span><span class="sidebar-item-label">Privacy</span></span></a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="start">
+        <div class="eyebrow">TWENTYFIVE // DUMMY GUIDE</div>
+        <h1>Never used a Discord bot before? Start right here.</h1>
+        <p>
+          This page explains twentyFive in plain English — no coding, no confusing jargon, and zero paywalls.
+          Toggle your preferred prefix (<code>!</code>, <code>,</code>, <code>.</code>, or <code>/</code>) in the top bar and every copyable command updates automatically.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#owner">5-Min Server Setup →</a>
+          <a class="btn" href="#fun">Member Fun Guide</a>
+          <a class="btn" href="./commands.html">Full Command List</a>
+        </div>
+      </section>
+
+      <section class="doc-section" id="read">
+        <h2>📖 How to Read Any Command (The 30-Second Cheat Sheet)</h2>
+        <p class="lead">
+          Whenever you see a command in Discord or in these docs, remember one golden rule:
+          <strong>Never type the <code>&lt; &gt;</code> or <code>[ ]</code> brackets!</strong> They are just labels showing what to type.
+        </p>
+
+        <div class="panel" style="margin-bottom:16px;border-color:rgba(56,189,248,0.45);">
+          <h3 style="margin-bottom:6px;">Real Example</h3>
+          <p style="margin:0 0 8px;">Documentation says: <code data-dyn="game plane <bet>">!game plane &lt;bet&gt;</code></p>
+          <p style="margin:0;">You actually type: <code data-dyn="g plane 5k">!g plane 5k</code> (accepts <code>1k</code>, <code>2.5k</code>, <code>1m</code>, <code>all</code>, <code>half</code>!)</p>
+        </div>
+
+        <div class="grid-2">
+          <table class="ref-table">
+            <thead><tr><th>What you see</th><th>What it means</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>&lt;thing&gt;</code></td><td><strong>Required</strong> — you must type this.</td><td><code>@User</code></td></tr>
+              <tr><td><code>[thing]</code></td><td><strong>Optional</strong> — skip it if you want the default.</td><td><code>No reason</code></td></tr>
+              <tr><td><code>on | off</code></td><td>Pick <strong>one</strong> of the options separated by <code>|</code>.</td><td><code>on</code></td></tr>
+              <tr><td><code>@User</code></td><td>Ping them, paste their User ID, or type their name.</td><td><code>@jere</code></td></tr>
+              <tr><td><code>#channel</code></td><td>Mention the channel, paste its ID, or type its name.</td><td><code>#general</code></td></tr>
+              <tr><td><code>&lt;duration&gt;</code></td><td><code>s</code>=seconds, <code>m</code>=minutes, <code>h</code>=hours, <code>d</code>=days.</td><td><code>10m</code>, <code>7d</code></td></tr>
+              <tr><td><code>&lt;amount&gt;</code></td><td>Chips shorthand works everywhere!</td><td><code>500</code>, <code>5k</code>, <code>1m</code></td></tr>
+            </tbody>
+          </table>
+          <div class="panel">
+            <h3 style="margin-bottom:10px;">3 Ways to Use twentyFive</h3>
+            <p style="margin-bottom:10px;"><strong>1. Prefix commands (fastest):</strong> Type <code data-dyn="help">!help</code> or short aliases like <code data-dyn="g">!g</code>, <code data-dyn="p">!p</code>, <code data-dyn="rl">!rl</code>.</p>
+            <p style="margin-bottom:10px;"><strong>2. Slash commands (autocomplete):</strong> Type <code>/</code> in any channel and pick from Discord's popup menu.</p>
+            <p style="margin-bottom:0;"><strong>3. Right-click Apps (User Install):</strong> Click <strong>Add App → Add to My Apps</strong> on twentyFive's profile to run games &amp; tools in <em>any</em> server or DM — even servers without the bot!</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="owner">
+        <h2>🛠️ 5-Minute Server Owner Setup</h2>
+        <p class="lead">Just invited twentyFive? First, drag the <strong>twentyFive</strong> role near the <strong>very top</strong> of <em>Server Settings → Roles</em> so it can moderate and protect your server. Then copy these one by one:</p>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="step-badge">1</div>
+            <h3>Open Mission Control</h3>
+            <p style="margin-bottom:10px;">One live dashboard showing your modules, AutoMod, Anti-Nuke, tickets, and stats.</p>
+            <div class="syntax-box"><code data-dyn="dashboard">!dashboard</code><button class="copy-btn" data-copy-dyn="dashboard">Copy</button></div>
+          </div>
+          <div class="panel">
+            <div class="step-badge">2</div>
+            <h3>Turn On Server Logs</h3>
+            <p style="margin-bottom:10px;">Opens a simple button wizard to pick your log channel (self-actions won't spam duplicate @mentions!).</p>
+            <div class="syntax-box"><code data-dyn="logs setup">!logs setup</code><button class="copy-btn" data-copy-dyn="logs setup">Copy</button></div>
+          </div>
+          <div class="panel">
+            <div class="step-badge">3</div>
+            <h3>Welcome Cards &amp; Auto-Role</h3>
+            <p style="margin-bottom:10px;">Enable pixel welcome cards, optional delayed autorole, and separate farewell channel.</p>
+            <div class="syntax-box"><code data-dyn="welcome setup">!welcome setup</code><button class="copy-btn" data-copy-dyn="welcome setup">Copy</button></div>
+          </div>
+          <div class="panel">
+            <div class="step-badge">4</div>
+            <h3>Safe Role Panels</h3>
+            <p style="margin-bottom:10px;">Post buttons or dropdowns with Carl-bot-grade modes: <code>unique</code>, <code>verify</code>, <code>reversed</code>, <code>binding</code>, <code>limit:N</code>, <code>temp:24h</code>.</p>
+            <div class="syntax-box"><code data-dyn="rl panel unique Colors | @Red @Blue @Green">!rl panel unique Colors | @Red @Blue @Green</code><button class="copy-btn" data-copy-dyn="rl panel unique Colors | @Red @Blue @Green">Copy</button></div>
+          </div>
+          <div class="panel">
+            <div class="step-badge">5</div>
+            <h3>Temp Voice Channels (VoiceMaster)</h3>
+            <p style="margin-bottom:10px;">Creates a "Join to Create" lobby. Anyone who joins gets their own room with rename/lock/kick buttons.</p>
+            <div class="syntax-box"><code data-dyn="vc temp create">!vc temp create</code><button class="copy-btn" data-copy-dyn="vc temp create">Copy</button></div>
+          </div>
+          <div class="panel">
+            <div class="step-badge">6</div>
+            <h3>Support Tickets &amp; Levels</h3>
+            <p style="margin-bottom:10px;">Launch one-click ticket setup and save a weekly server backup snapshot just in case.</p>
+            <div class="syntax-box"><code data-dyn="sbk create launch-backup">!sbk create launch-backup</code><button class="copy-btn" data-copy-dyn="sbk create launch-backup">Copy</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="security">
+        <h2>🛡️ Raid-Proof Your Server (Wick-Grade Security)</h2>
+        <p class="lead">Everything Wick charges or gates behind complex dashboards works right inside Discord — completely free:</p>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>1. Enable Anti-Nuke</h3>
+            <p style="margin-bottom:10px;">Blocks mass bans/kicks/deletes, rogue bots, vanity edits, emoji wipes, role escalations &amp; <code>@everyone</code> perm edits.</p>
+            <div class="syntax-box"><code data-dyn="an on">!an on</code><button class="copy-btn" data-copy-dyn="an on">Copy</button></div>
+          </div>
+          <div class="panel">
+            <h3>2. Pixel CAPTCHA Gate</h3>
+            <p style="margin-bottom:10px;">Stops bot/token raids cold with a BREWSKIS pixel-art human check image + optional account age rule.</p>
+            <div class="syntax-box"><code data-dyn="wc captcha #verify @Member 3">!wc captcha #verify @Member 3</code><button class="copy-btn" data-copy-dyn="wc captcha #verify @Member 3">Copy</button></div>
+          </div>
+          <div class="panel">
+            <h3>3. Run Security Audit</h3>
+            <p style="margin-bottom:10px;">Gives your server a 0–100 score and tells you the exact command to fix every weak spot.</p>
+            <div class="syntax-box"><code data-dyn="an audit">!an audit</code><button class="copy-btn" data-copy-dyn="an audit">Copy</button></div>
+          </div>
+          <div class="panel">
+            <h3>Join-Gate Firewall</h3>
+            <p style="margin-bottom:10px;">Auto-flag, timeout, quarantine, or kick brand-new alts, default avatars, or scam usernames on join.</p>
+            <div class="syntax-box"><code data-dyn="an joingate minage 24">!an joingate minage 24</code><button class="copy-btn" data-copy-dyn="an joingate minage 24">Copy</button></div>
+          </div>
+          <div class="panel">
+            <h3>Quarantine a Raider</h3>
+            <p style="margin-bottom:10px;">Strips &amp; saves their roles, isolates them with <code>@Quarantined</code> (even if they leave and rejoin!).</p>
+            <div class="syntax-box"><code data-dyn="an q @Raider Suspicious">!an q @Raider Suspicious</code><button class="copy-btn" data-copy-dyn="an q @Raider Suspicious">Copy</button></div>
+          </div>
+          <div class="panel">
+            <h3>Emergency Panic Mode</h3>
+            <p style="margin-bottom:10px;">Locks every public channel and auto-quarantines new joiners until you run <code>an panic off</code>.</p>
+            <div class="syntax-box"><code data-dyn="an panic on">!an panic on</code><button class="copy-btn" data-copy-dyn="an panic on">Copy</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="fun">
+        <h2>🎮 Fun Guide for Every Member</h2>
+        <p class="lead">You don't need staff permissions to enjoy twentyFive. Here are the most popular commands:</p>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Arcade &amp; Casino (25 Pixel Games)</h3>
+            <p style="margin-bottom:10px;">Open the game launcher, claim free daily chips, try Aviator with shorthand bets, or check your VIP Rakeback Vault.</p>
+            <div class="syntax-box" style="margin-bottom:8px;"><code data-dyn="g">!g</code><button class="copy-btn" data-copy-dyn="g">Copy</button></div>
+            <div class="syntax-box" style="margin-bottom:8px;"><code data-dyn="g plane 5k">!g plane 5k</code><button class="copy-btn" data-copy-dyn="g plane 5k">Copy</button></div>
+            <div class="syntax-box"><code data-dyn="g vault">!g vault</code><button class="copy-btn" data-copy-dyn="g vault">Copy</button></div>
+          </div>
+          <div class="panel">
+            <h3>Music &amp; Free Auto-Spotify Tracking</h3>
+            <p style="margin-bottom:10px;">Play music in VC with volume buttons, or track your Spotify listening automatically (zero API keys needed!).</p>
+            <div class="syntax-box" style="margin-bottom:8px;"><code data-dyn="p 21 savage">!p 21 savage</code><button class="copy-btn" data-copy-dyn="p 21 savage">Copy</button></div>
+            <div class="syntax-box" style="margin-bottom:8px;"><code data-dyn="sp">!sp</code><button class="copy-btn" data-copy-dyn="sp">Copy</button></div>
+            <div class="syntax-box"><code data-dyn="wk">!wk</code><button class="copy-btn" data-copy-dyn="wk">Copy</button></div>
+          </div>
+          <div class="panel">
+            <h3>Profiles, Levels &amp; Badges</h3>
+            <p style="margin-bottom:10px;">Chat and play games to earn server + global XP, unlock custom pixel backgrounds, and collect badges.</p>
+            <div class="syntax-box" style="margin-bottom:8px;"><code data-dyn="profile">!profile</code><button class="copy-btn" data-copy-dyn="profile">Copy</button></div>
+            <div class="syntax-box"><code data-dyn="rank">!rank</code><button class="copy-btn" data-copy-dyn="rank">Copy</button></div>
+          </div>
+          <div class="panel">
+            <h3>AI Studio</h3>
+            <p style="margin-bottom:10px;">Let AI run commands in plain English, catch up on missed chat, or start a courtroom trial.</p>
+            <div class="syntax-box" style="margin-bottom:8px;"><code data-dyn="do show my stats">!do show my stats</code><button class="copy-btn" data-copy-dyn="do show my stats">Copy</button></div>
+            <div class="syntax-box"><code data-dyn="catchup">!catchup</code><button class="copy-btn" data-copy-dyn="catchup">Copy</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="faq">
+        <h2>❓ Troubleshooting &amp; FAQ</h2>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>"Bot can't manage a role / kick / quarantine"</h3>
+            <p style="margin:0;">Open <em>Server Settings → Roles</em> and drag <strong>twentyFive</strong> <strong>above</strong> the roles you want it to manage. Discord never lets any bot touch roles positioned above its own highest role.</p>
+          </div>
+          <div class="panel">
+            <h3>"Only the person who opened this menu can click it"</h3>
+            <p style="margin:0;">Menus, games, and setup wizards are locked to the person who ran the command so nobody can hijack your session. Just run the command yourself to open your own!</p>
+          </div>
+          <div class="panel">
+            <h3>"I want a different prefix"</h3>
+            <p style="margin:0;">Server staff can run <code data-dyn="prefix set ,">!prefix set ,</code>. Want a personal prefix just for you? Run <code data-dyn="prefix self .">!prefix self .</code>.</p>
+          </div>
+          <div class="panel">
+            <h3>"How do I close a menu or game?"</h3>
+            <p style="margin:0;">Click the red <strong>✖ Close</strong> (or <strong>Quit</strong> / <strong>Cancel</strong>) button at the bottom of any menu — it cleanly closes the session and deletes clutter.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span id="footer-meta">twentyFive Dummy Guide</span>
+        <span>
+          <a href="./index.html">Overview</a> ·
+          <a href="./commands.html">Commands</a> ·
+          <a href="./terms.html">Terms</a> ·
+          <a href="./privacy.html">Privacy</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./assets/data.js"></script>
+  <script src="./assets/shared.js"></script>
+  <script>
+    (function () {
+      const T = window.TFDocs;
+      T.renderTopbar('guide');
+
+      function applyPrefix(p) {
+        document.querySelectorAll('[data-dyn]').forEach((el) => {
+          el.textContent = p + el.dataset.dyn;
+        });
+      }
+      applyPrefix(T.getPrefix());
+      T.onPrefixChange(applyPrefix);
+
+      document.querySelectorAll('[data-copy-dyn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          T.copyText(T.getPrefix() + btn.dataset.copyDyn, btn);
+        });
+      });
+
+      const meta = window.TWENTYFIVE_DOCS?.meta;
+      if (meta?.generatedAt) {
+        document.getElementById('footer-meta').textContent = `twentyFive Dummy Guide · Updated ${meta.generatedAt}`;
+      }
+    })();
+  </script>
+</body>
+</html>

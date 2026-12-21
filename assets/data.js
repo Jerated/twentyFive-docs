@@ -17,7 +17,7 @@ window.TWENTYFIVE_DOCS = {
     "slashCommands": 100,
     "contextMenus": 7,
     "userInstallApps": 21,
-    "subcommandTotal": 238
+    "subcommandTotal": 243
   },
   "modules": [
     {
@@ -3452,17 +3452,15 @@ window.TWENTYFIVE_DOCS = {
         "wc"
       ],
       "description": "Configure welcome cards, auto-roles, sticky roles, and member verification.",
-      "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc farewell <#channel|default|off>` — Set a separate farewell channel\n• `wc banmsg <on|off|channel <#ch|default>|<text>>` — Ban announcement message\n• `wc delay <duration|off>` — Delay human auto-role (e.g. `5m`, `1h`, `1d`)\n• `wc card <on|off>` — Toggle Obsidian Studio PNG welcome/leave banner cards\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc test` — Preview the welcome card in this channel",
-      "usage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|test> [value]",
-      "normalizedUsage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|test> [value]",
+      "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc farewell <#channel|default|off>` — Set a separate farewell channel\n• `wc banmsg <on|off|channel <#ch|default>|<text>>` — Ban announcement message\n• `wc delay <duration|off>` — Delay human auto-role (e.g. `5m`, `1h`, `1d`)\n• `wc card <on|off>` — Toggle Obsidian Studio PNG welcome/leave banner cards\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc captcha <#channel> <@role> [minAgeDays]` — Post a BREWSKIS pixel-art CAPTCHA gate\n• `wc test` — Preview the welcome card in this channel",
+      "usage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|captcha|test> [value]",
+      "normalizedUsage": "<setup|message|goodbye|farewell|banmsg|delay|boost|autonick|pingonjoin|birthday|card|sticky|verify|captcha|test> [value]",
       "examples": [
         "wc setup",
         "wc delay 10m",
         "wc farewell #goodbye",
         "wc banmsg on",
-        "wc card on",
-        "wc sticky on",
-        "wc verify #verify @Member 3",
+        "wc captcha #verify @Member 3",
         "wc test"
       ],
       "permissions": [
@@ -3546,6 +3544,14 @@ window.TWENTYFIVE_DOCS = {
           "description": "Post a one-click Member Verification panel",
           "permissions": null,
           "example": "wc verify <#channel> <@role> [minAgeDays]"
+        },
+        {
+          "name": "captcha",
+          "aliases": [],
+          "usage": "<#channel> <@role> [minAgeDays]",
+          "description": "Post a BREWSKIS pixel-art CAPTCHA gate",
+          "permissions": null,
+          "example": "wc captcha <#channel> <@role> [minAgeDays]"
         },
         {
           "name": "test",
@@ -4872,16 +4878,17 @@ window.TWENTYFIVE_DOCS = {
         "an",
         "nukeguard"
       ],
-      "description": "Bleed-grade Anti-Nuke protection: blocks mass bans/kicks/deletes, rogue bots, vanity edits & role escalation.",
-      "details": "Owner / Trusted Anti-Nuke Admin only:\n• `an` / `an status` — Open the Anti-Nuke security dashboard\n• `an on` / `an off` — Toggle the Anti-Nuke Kill Switch\n• `an punishment <strip|kick|ban>` — Choose automatic punishment\n• `an threshold <1-15> [windowSec]` — Set trigger limit & window\n• `an module <key|all> <on|off>` — Toggle individual protections (`channel`, `role`, `ban`, `kick`, `webhook`, `botadd`, `vanity`, `perms`)\n• `an wl <add|remove|list> [@user|@role]` — Manage whitelisted users & roles\n• `an admin <add|remove|list> [@user]` — Server Owner: delegate Anti-Nuke admins",
-      "usage": "[status|on|off|punishment|threshold|module|wl|admin] [...]",
-      "normalizedUsage": "[status|on|off|punishment|threshold|module|wl|admin] [...]",
+      "description": "Wick-grade security suite: Anti-Nuke (10 modules), Quarantine, Panic Mode, Join-Gate Firewall, Heat Meter & Security Audit.",
+      "details": "Owner / Trusted Anti-Nuke Admin only:\n• `an` / `an status` — Open the Anti-Nuke security dashboard\n• `an audit` — Run a 0–100 Server Security Health Audit with exact fixes\n• `an on` / `an off` — Toggle the Anti-Nuke Kill Switch\n• `an punishment <strip|quarantine|kick|ban>` — Choose automatic punishment\n• `an threshold <1-15> [windowSec]` — Set trigger limit & window\n• `an module <key|all> <on|off>` — Toggle protections (`channel`, `role`, `ban`, `kick`, `webhook`, `emoji`, `botadd`, `vanity`, `perms`, `baseperm`)\n• `an quarantine <@user|list> [reason]` / `an unquarantine <@user>` — Isolate or release members\n• `an panic <on|off|status> [reason]` — Emergency full-server lockdown + auto-quarantine\n• `an joingate <status|minage|noavatar|badname|action>` — Firewall for new joiners\n• `an heatmap` — Live message-heat & join-velocity monitor\n• `an wl <add|remove|list> [@user|@role]` — Manage whitelisted users & roles\n• `an admin <add|remove|list> [@user]` — Server Owner: delegate Anti-Nuke admins",
+      "usage": "[status|audit|on|off|punishment|threshold|module|quarantine|unquarantine|panic|joingate|heatmap|wl|admin] [...]",
+      "normalizedUsage": "[status|audit|on|off|punishment|threshold|module|quarantine|unquarantine|panic|joingate|heatmap|wl|admin] [...]",
       "examples": [
         "an on",
-        "an punishment ban",
-        "an threshold 3 15",
-        "an module vanity on",
-        "an wl add @TrustedMod"
+        "an audit",
+        "an punishment quarantine",
+        "an panic on",
+        "an joingate minage 24",
+        "an q @Raider"
       ],
       "permissions": [
         "Everyone"
@@ -4894,12 +4901,20 @@ window.TWENTYFIVE_DOCS = {
       "interactive": false,
       "subcommands": [
         {
+          "name": "audit",
+          "aliases": [],
+          "usage": "",
+          "description": "Run a 0–100 Server Security Health Audit with exact fixes",
+          "permissions": null,
+          "example": "an audit"
+        },
+        {
           "name": "punishment",
           "aliases": [],
-          "usage": "<strip|kick|ban>",
+          "usage": "<strip|quarantine|kick|ban>",
           "description": "Choose automatic punishment",
           "permissions": null,
-          "example": "an punishment <strip|kick|ban>"
+          "example": "an punishment <strip|quarantine|kick|ban>"
         },
         {
           "name": "threshold",
@@ -4913,9 +4928,33 @@ window.TWENTYFIVE_DOCS = {
           "name": "module",
           "aliases": [],
           "usage": "<key|all> <on|off>",
-          "description": "Toggle individual protections (`channel`, `role`, `ban`, `kick`, `webhook`, `botadd`, `vanity`, `perms`)",
+          "description": "Toggle protections (`channel`, `role`, `ban`, `kick`, `webhook`, `emoji`, `botadd`, `vanity`, `perms`, `baseperm`)",
           "permissions": null,
           "example": "an module <key|all> <on|off>"
+        },
+        {
+          "name": "panic",
+          "aliases": [],
+          "usage": "<on|off|status> [reason]",
+          "description": "Emergency full-server lockdown + auto-quarantine",
+          "permissions": null,
+          "example": "an panic <on|off|status> [reason]"
+        },
+        {
+          "name": "joingate",
+          "aliases": [],
+          "usage": "<status|minage|noavatar|badname|action>",
+          "description": "Firewall for new joiners",
+          "permissions": null,
+          "example": "an joingate <status|minage|noavatar|badname|action>"
+        },
+        {
+          "name": "heatmap",
+          "aliases": [],
+          "usage": "",
+          "description": "Live message-heat & join-velocity monitor",
+          "permissions": null,
+          "example": "an heatmap"
         },
         {
           "name": "wl",

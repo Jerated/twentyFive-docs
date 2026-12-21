@@ -123,6 +123,7 @@
           </a>
           <nav class="nav-links" aria-label="Primary">
             <a href="./index.html" class="nav-link${activePage === 'overview' ? ' active' : ''}">Overview</a>
+            <a href="./guide.html" class="nav-link${activePage === 'guide' ? ' active' : ''}">Dummy Guide</a>
             <a href="./commands.html" class="nav-link${activePage === 'commands' ? ' active' : ''}">Commands</a>
             <a href="./terms.html" class="nav-link${activePage === 'terms' ? ' active' : ''}">Terms</a>
             <a href="./privacy.html" class="nav-link${activePage === 'privacy' ? ' active' : ''}">Privacy</a>
