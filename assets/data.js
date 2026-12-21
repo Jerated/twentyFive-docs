@@ -17,7 +17,7 @@ window.TWENTYFIVE_DOCS = {
     "slashCommands": 100,
     "contextMenus": 7,
     "userInstallApps": 21,
-    "subcommandTotal": 242
+    "subcommandTotal": 243
   },
   "modules": [
     {
@@ -1427,7 +1427,7 @@ window.TWENTYFIVE_DOCS = {
         "ranklb"
       ],
       "description": "View Server/Global XP leaderboards and configure server-level role rewards & XP settings.",
-      "details": "• `levels lb [server|global]` — View the top 10 XP leaderboard\n• `levels status` — View leveling config, anti-abuse limits & server-level role rewards\n• `levels channel <#ch|here|off>` — Set where level-up messages are posted\n• `levels cards <on|off|toggle>` — Toggle PNG level-up cards (disable for clean text-only pings)\n• `levels multiplier <1-3>` — Set **Server XP** multiplier (never affects Global XP)\n• `levels ignore [#ch]` — Toggle chat XP ignoring in a channel\n• `levels reward add <serverLvl> <@role>` — Assign a safe role at a Server Level\n• `levels reward remove <serverLvl>` — Remove a role reward\n• `levels reward list` — List configured server-level role rewards\n• `levels reward mode <stack|replace>` — Keep all roles (`stack`) or highest only (`replace`)\n• `levels reward toggle` — Enable/disable automatic server-level role rewards\n• `levels reward sync` — Retroactively sync server-level roles for cached members",
+      "details": "• `levels lb [server|global]` — View the top 10 XP leaderboard\n• `levels status` — View leveling config, anti-abuse limits & server-level role rewards\n• `levels channel <#ch|here|off>` — Set where level-up messages are posted\n• `levels cards <on|off|toggle>` — Toggle PNG level-up cards (disable for clean text-only pings)\n• `levels autodelete <1-120|off>` — Auto-delete level-up notifications after N seconds (default: `8s`)\n• `levels multiplier <1-3>` — Set **Server XP** multiplier (never affects Global XP)\n• `levels ignore [#ch]` — Toggle chat XP ignoring in a channel\n• `levels reward add <serverLvl> <@role>` — Assign a safe role at a Server Level\n• `levels reward remove <serverLvl>` — Remove a role reward\n• `levels reward list` — List configured server-level role rewards\n• `levels reward mode <stack|replace>` — Keep all roles (`stack`) or highest only (`replace`)\n• `levels reward toggle` — Enable/disable automatic server-level role rewards\n• `levels reward sync` — Retroactively sync server-level roles for cached members",
       "usage": "[lb|status|channel|cards|multiplier|ignore|reward] ...",
       "normalizedUsage": "[lb|status|channel|cards|multiplier|ignore|reward] ...",
       "examples": [
@@ -1481,6 +1481,14 @@ window.TWENTYFIVE_DOCS = {
           "description": "Toggle PNG level-up cards (disable for clean text-only pings)",
           "permissions": null,
           "example": "levels cards <on|off|toggle>"
+        },
+        {
+          "name": "autodelete",
+          "aliases": [],
+          "usage": "<1-120|off>",
+          "description": "Auto-delete level-up notifications after N seconds (default: `8s`)",
+          "permissions": null,
+          "example": "levels autodelete <1-120|off>"
         },
         {
           "name": "multiplier",
