@@ -886,14 +886,17 @@ window.TWENTYFIVE_DOCS = {
       "aliases": [
         "quickstart",
         "wizard",
-        "onboard"
+        "onboard",
+        "settings",
+        "config"
       ],
-      "description": "1-click server setup wizard: configure Arcade, Security (10/10 AutoMod), or the Full Suite in seconds.",
+      "description": "Unified Server Settings menu & 1-click presets for every module.",
       "details": "",
       "usage": "[arcade | security | full]",
       "normalizedUsage": "[arcade | security | full]",
       "examples": [
         "setup",
+        "settings",
         "setup arcade",
         "setup security",
         "setup full"
@@ -903,7 +906,7 @@ window.TWENTYFIVE_DOCS = {
       ],
       "isStaff": true,
       "botPermissions": [],
-      "cooldown": 5,
+      "cooldown": 4,
       "hasSlash": true,
       "userInstall": false,
       "interactive": true,
