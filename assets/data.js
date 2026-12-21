@@ -1311,8 +1311,8 @@ window.TWENTYFIVE_DOCS = {
         "medals",
         "achievements"
       ],
-      "description": "Browse all 16 collectible Profile Badges and pin up to 6 on your Profile Card.",
-      "details": "• `badges [@user]` — View unlocked & locked collectible badges and pin up to 6 on your Profile Card",
+      "description": "Browse all 25 collectible pixel Profile Badges and pin up to 6 on your Profile Card.",
+      "details": "• `badges [@user]` — View all 25 unlocked & locked pixel badges, inspect the visual Badge Sheet, and pin up to 6",
       "usage": "[@user]",
       "normalizedUsage": "[<member>]",
       "examples": [
@@ -1560,7 +1560,7 @@ window.TWENTYFIVE_DOCS = {
         "tz"
       ],
       "description": "View your dual Server/Global Profile Card, set Birthday/Timezone, & customize it with Arcade Chips.",
-      "details": "• `profile [@user]` — Render a full Studio PNG profile card (Server & Global XP)\n• `profile shop` — Open the 4-category Customization Boutique (Themes, Frames, Patterns, Titles)\n• `profile bio <text>` — Update your custom profile bio (max 90 chars)\n• `profile bio clear` — Clear your profile bio",
+      "details": "• `profile [@user]` — Render a full 16-bit pixel profile card (Server & Global XP)\n• `profile shop` — Open the 5-category Customization Boutique (Scenes, Themes, Frames, Patterns, Titles)\n• `profile bio <text>` — Update your custom profile bio (max 90 chars)\n• `profile bio clear` — Clear your profile bio",
       "usage": "[@user | shop | bio <text|clear>]",
       "normalizedUsage": "[<member> | shop | bio <text|clear>]",
       "examples": [
@@ -1583,7 +1583,7 @@ window.TWENTYFIVE_DOCS = {
           "name": "shop",
           "aliases": [],
           "usage": "",
-          "description": "Open the 4-category Customization Boutique (Themes, Frames, Patterns, Titles)",
+          "description": "Open the 5-category Customization Boutique (Scenes, Themes, Frames, Patterns, Titles)",
           "permissions": null,
           "example": "profile shop"
         },
