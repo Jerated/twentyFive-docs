@@ -13,11 +13,11 @@ window.TWENTYFIVE_DOCS = {
   },
   "stats": {
     "modules": 17,
-    "commands": 104,
-    "slashCommands": 99,
+    "commands": 112,
+    "slashCommands": 100,
     "contextMenus": 7,
-    "userInstallApps": 20,
-    "subcommandTotal": 213
+    "userInstallApps": 21,
+    "subcommandTotal": 222
   },
   "modules": [
     {
@@ -124,15 +124,15 @@ window.TWENTYFIVE_DOCS = {
         "Audio DSP filters (bassboost, nightcore, slowed, 8D, vaporwave, karaoke) & paginated Lyrics",
         "Custom 5-second VC Entrance Sounds (`vcsound`) with idle-only guard so music is never interrupted"
       ],
-      "commandCount": 13,
+      "commandCount": 14,
       "locked": false,
       "sampleCommands": [
         "filter",
+        "lastfm",
         "lyrics",
         "mode",
         "musicsetup",
-        "pause",
-        "play"
+        "pause"
       ]
     },
     {
@@ -170,15 +170,15 @@ window.TWENTYFIVE_DOCS = {
         "Giveaways (`giveaway`), Interactive Polls (`poll`), Reminders (`remind`) & Scheduled Posts (`schedule`)",
         "Auto-clearing AFK system (`afk`) and Webhook Auto-Embed Fixer (`embedfix`) for X/TikTok/IG/Reddit"
       ],
-      "commandCount": 8,
+      "commandCount": 11,
       "locked": false,
       "sampleCommands": [
         "afk",
         "booster",
+        "bump",
+        "confess",
         "embedfix",
-        "giveaway",
-        "highlight",
-        "poll"
+        "giveaway"
       ]
     },
     {
@@ -346,15 +346,15 @@ window.TWENTYFIVE_DOCS = {
         "Emergency `stripstaff` command to neutralize compromised staff accounts immediately",
         "Numbered mod case history (`case`), reversible `undo` integration, and member reports (`report`)"
       ],
-      "commandCount": 16,
+      "commandCount": 20,
       "locked": false,
       "sampleCommands": [
         "ban",
         "case",
         "clear",
-        "kick",
-        "lock",
-        "mod"
+        "forcenick",
+        "hardban",
+        "imute"
       ]
     }
   ],
@@ -450,15 +450,17 @@ window.TWENTYFIVE_DOCS = {
       "moduleEmoji": "⚙️",
       "aliases": [
         "color",
-        "theme"
+        "theme",
+        "reskin"
       ],
-      "description": "Customize your server accent color for bot cards and menus.",
-      "details": "Customize your server theme color:\n• `brand <color>` — Set accent color using any hex (`#FF6961`) or color name (`pastel pink`, `gold`, `mint`)\n• `brand reset` — Restore the default blurple color",
-      "usage": "<hex|color name|reset>",
-      "normalizedUsage": "<hex|color name|reset>",
+      "description": "Customize your server accent color and per-server bot reskin (avatar, banner, bio, nick).",
+      "details": "• `brand <color|reset>` — Server theme accent color for cards & menus\n• `brand avatar <url|attachment|reset>` — Per-server bot avatar (free reskin!)\n• `brand banner <url|attachment|reset>` — Per-server bot banner\n• `brand bio <text|reset>` — Per-server bot bio\n• `brand nick <name|reset>` — Per-server bot nickname",
+      "usage": "<hex|color name|avatar|banner|bio|nick|reset>",
+      "normalizedUsage": "<hex|color name|avatar|banner|bio|nick|reset>",
       "examples": [
         "brand pastel pink",
-        "brand #57F287",
+        "brand avatar https://.../icon.png",
+        "brand nick MyBot",
         "brand reset"
       ],
       "permissions": [
@@ -472,12 +474,36 @@ window.TWENTYFIVE_DOCS = {
       "interactive": false,
       "subcommands": [
         {
-          "name": "reset",
+          "name": "avatar",
           "aliases": [],
-          "usage": "",
-          "description": "Restore the default blurple color",
+          "usage": "<url|attachment|reset>",
+          "description": "Per-server bot avatar (free reskin!)",
           "permissions": null,
-          "example": "brand reset"
+          "example": "brand avatar <url|attachment|reset>"
+        },
+        {
+          "name": "banner",
+          "aliases": [],
+          "usage": "<url|attachment|reset>",
+          "description": "Per-server bot banner",
+          "permissions": null,
+          "example": "brand banner <url|attachment|reset>"
+        },
+        {
+          "name": "bio",
+          "aliases": [],
+          "usage": "<text|reset>",
+          "description": "Per-server bot bio",
+          "permissions": null,
+          "example": "brand bio <text|reset>"
+        },
+        {
+          "name": "nick",
+          "aliases": [],
+          "usage": "<name|reset>",
+          "description": "Per-server bot nickname",
+          "permissions": null,
+          "example": "brand nick <name|reset>"
         }
       ]
     },
@@ -826,21 +852,24 @@ window.TWENTYFIVE_DOCS = {
       "moduleName": "Core",
       "moduleEmoji": "⚙️",
       "aliases": [
-        "pfx"
+        "pfx",
+        "selfprefix",
+        "spfx"
       ],
-      "description": "View or change the server prefix.",
+      "description": "View or change the server prefix, or set your personal self-prefix.",
       "details": "",
-      "usage": "[newPrefix]",
-      "normalizedUsage": "[newPrefix]",
+      "usage": "[newPrefix | self <prefix|clear>]",
+      "normalizedUsage": "[newPrefix | self <prefix|clear>]",
       "examples": [
         "prefix",
         "prefix ?",
-        "prefix !"
+        "prefix self ,",
+        "selfprefix clear"
       ],
       "permissions": [
-        "Manage Guild"
+        "Everyone"
       ],
-      "isStaff": true,
+      "isStaff": false,
       "botPermissions": [],
       "cooldown": 3,
       "hasSlash": true,
@@ -1540,9 +1569,13 @@ window.TWENTYFIVE_DOCS = {
       "aliases": [
         "prof",
         "card",
-        "me"
+        "me",
+        "birthday",
+        "bday",
+        "timezone",
+        "tz"
       ],
-      "description": "View your dual Server/Global Profile Card & customize it with Arcade Chips.",
+      "description": "View your dual Server/Global Profile Card, set Birthday/Timezone, & customize it with Arcade Chips.",
       "details": "• `profile [@user]` — Render a full Studio PNG profile card (Server & Global XP)\n• `profile shop` — Open the 4-category Customization Boutique (Themes, Frames, Patterns, Titles)\n• `profile bio <text>` — Update your custom profile bio (max 90 chars)\n• `profile bio clear` — Clear your profile bio",
       "usage": "[@user | shop | bio <text|clear>]",
       "normalizedUsage": "[<member> | shop | bio <text|clear>]",
@@ -1961,6 +1994,51 @@ window.TWENTYFIVE_DOCS = {
       "userInstall": false,
       "interactive": false,
       "subcommands": []
+    },
+    {
+      "name": "lastfm",
+      "moduleId": "music",
+      "moduleName": "Music",
+      "moduleEmoji": "🎵",
+      "aliases": [
+        "lfm",
+        "lf",
+        "lfnp",
+        "wk",
+        "whoknows",
+        "crowns",
+        "collage"
+      ],
+      "description": "Last.fm music stats, Now Playing, Who Knows, Artist Crowns & 3×3 collages in 16-bit pixel art.",
+      "details": "• `fm set <username>` / `fm unlink` — Link or unlink your Last.fm account\n• `fm` / `np [@user]` — Pixel-art Now Playing / Last Played card\n• `wk [artist]` — Who Knows leaderboard & live **Artist Crown** steals\n• `crowns [@user]` — View artist crowns held in this server\n• `collage [7d|1m|3m|6m|12m|all]` — 3×3 Top Albums pixel-bordered collage\n• `fm top <artists|albums|tracks> [period]` — Top charts list",
+      "usage": "<set|unlink|np|wk|crowns|collage|top> [...]",
+      "normalizedUsage": "<set|unlink|np|wk|crowns|collage|top> [...]",
+      "examples": [
+        "fm set yourname",
+        "np",
+        "wk Kanye West",
+        "crowns",
+        "collage 1m"
+      ],
+      "permissions": [
+        "Everyone"
+      ],
+      "isStaff": false,
+      "botPermissions": [],
+      "cooldown": 4,
+      "hasSlash": true,
+      "userInstall": true,
+      "interactive": false,
+      "subcommands": [
+        {
+          "name": "top",
+          "aliases": [],
+          "usage": "<artists|albums|tracks> [period]",
+          "description": "Top charts list",
+          "permissions": null,
+          "example": "fm top <artists|albums|tracks> [period]"
+        }
+      ]
     },
     {
       "name": "lyrics",
@@ -2715,9 +2793,14 @@ window.TWENTYFIVE_DOCS = {
       "aliases": [
         "sn",
         "editsnipe",
-        "esn"
+        "esn",
+        "es",
+        "reactionsnipe",
+        "rsn",
+        "rs",
+        "clearsnipe"
       ],
-      "description": "View the last 1–5 deleted or edited messages in this channel.",
+      "description": "View the last 1–5 deleted, edited, or removed-reaction events in this channel.",
       "details": "Inspect recent channel history (up to 5 messages; automatically wiped on `!clear`):\n• `snipe [1-5]` / `sn [1-5]` — Last deleted message(s) in this channel\n• `snipe edit [1-5]` / `editsnipe [1-5]` / `esn [1-5]` — Last edited message(s)\n• `snipe clear` — Staff: wipe cached snipes in this channel",
       "usage": "[edit|clear] [1-5]",
       "normalizedUsage": "[edit|clear] [1-5]",
@@ -2934,6 +3017,63 @@ window.TWENTYFIVE_DOCS = {
           "example": "booster anchor <@role|off>"
         }
       ]
+    },
+    {
+      "name": "bump",
+      "moduleId": "community",
+      "moduleName": "Community",
+      "moduleEmoji": "🎉",
+      "aliases": [
+        "bumpreminder",
+        "disboard"
+      ],
+      "description": "Configure automatic Disboard /bump reminders, ping roles & bonus Arcade Chips.",
+      "details": "",
+      "usage": "<status|channel|role|chips|message>",
+      "normalizedUsage": "<status|channel|role|chips|message>",
+      "examples": [
+        "bump channel #bumps",
+        "bump role @BumpSquad",
+        "bump chips 150"
+      ],
+      "permissions": [
+        "Manage Guild"
+      ],
+      "isStaff": true,
+      "botPermissions": [],
+      "cooldown": 3,
+      "hasSlash": false,
+      "userInstall": false,
+      "interactive": false,
+      "subcommands": []
+    },
+    {
+      "name": "confess",
+      "moduleId": "community",
+      "moduleName": "Community",
+      "moduleEmoji": "🎉",
+      "aliases": [
+        "confession",
+        "confessions"
+      ],
+      "description": "Anonymous confessions with one-click modal panel & private staff audit IDs.",
+      "details": "",
+      "usage": "<message | setup <#ch> [#auditLog] | ban <num> | unban <userId>>",
+      "normalizedUsage": "<message | setup <#ch> [#auditLog] | ban <num> | unban <userId>>",
+      "examples": [
+        "confess setup #confessions #staff-log",
+        "confess I secretly love Pineapple pizza"
+      ],
+      "permissions": [
+        "Everyone"
+      ],
+      "isStaff": false,
+      "botPermissions": [],
+      "cooldown": 5,
+      "hasSlash": false,
+      "userInstall": false,
+      "interactive": false,
+      "subcommands": []
     },
     {
       "name": "embedfix",
@@ -3251,6 +3391,37 @@ window.TWENTYFIVE_DOCS = {
       ]
     },
     {
+      "name": "social",
+      "moduleId": "community",
+      "moduleName": "Community",
+      "moduleEmoji": "🎉",
+      "aliases": [
+        "feed",
+        "feeds",
+        "notify"
+      ],
+      "description": "Automated social notifications for YouTube, Reddit, Bluesky, Kick & Twitch.",
+      "details": "",
+      "usage": "<add|remove|list|template|test> ...",
+      "normalizedUsage": "<add|remove|list|template|test> ...",
+      "examples": [
+        "social add youtube @mkbhd #uploads @Notify",
+        "social add reddit programming #tech",
+        "social add bluesky bsky.app #news",
+        "social list"
+      ],
+      "permissions": [
+        "Manage Guild"
+      ],
+      "isStaff": true,
+      "botPermissions": [],
+      "cooldown": 3,
+      "hasSlash": false,
+      "userInstall": false,
+      "interactive": false,
+      "subcommands": []
+    },
+    {
       "name": "welcome",
       "moduleId": "welcome",
       "moduleName": "Welcome & Auto-Role",
@@ -3260,8 +3431,8 @@ window.TWENTYFIVE_DOCS = {
       ],
       "description": "Configure welcome cards, auto-roles, sticky roles, and member verification.",
       "details": "Welcome, Sticky Roles & Verification:\n• `wc setup` — Open the interactive Welcome & Auto-Role wizard\n• `wc message <text>` — Custom welcome message (`{user}`, `{username}`, `{server}`, `{membercount}`)\n• `wc goodbye <text|on|off>` — Set or toggle goodbye messages\n• `wc card <on|off>` — Toggle Obsidian Studio PNG welcome/leave banner cards\n• `wc sticky <on|off>` — Automatically restore roles when a member leaves & rejoins\n• `wc verify <#channel> <@role> [minAgeDays]` — Post a one-click Member Verification panel\n• `wc test` — Preview the welcome card in this channel",
-      "usage": "<setup|message|goodbye|card|sticky|verify|test> [value]",
-      "normalizedUsage": "<setup|message|goodbye|card|sticky|verify|test> [value]",
+      "usage": "<setup|message|goodbye|boost|autonick|pingonjoin|birthday|card|sticky|verify|test> [value]",
+      "normalizedUsage": "<setup|message|goodbye|boost|autonick|pingonjoin|birthday|card|sticky|verify|test> [value]",
       "examples": [
         "wc setup",
         "wc card on",
@@ -4429,9 +4600,11 @@ window.TWENTYFIVE_DOCS = {
       "moduleName": "Management",
       "moduleEmoji": "🛠️",
       "aliases": [
-        "vc"
+        "vc",
+        "vm",
+        "voicemaster"
       ],
-      "description": "Manage voice channels (+, -, name, limit, bitrate, lock/unlock, mute, deafen, move, kick, list).",
+      "description": "Manage voice channels & VoiceMaster (+, -, name, limit, bitrate, lock/unlock, mute, deafen, move, kick, master, list).",
       "details": "Unified voice channel manager (defaults to your current VC when omitted):\n• `vc + <name> [limit]` — Create a voice channel\n• `vc - <vcId|name>` — Delete a voice channel\n• `vc name [vcId] <newName>` — Rename a VC\n• `vc limit [vcId] <0-99>` — Set user limit (`0` = unlimited)\n• `vc bitrate [vcId] <kbps>` — Set bitrate (e.g. `64`, `96`)\n• `vc lock [vcId]` / `vc unlock [vcId]` — Lock or unlock connecting\n• `vc mute <@user|id|all>` / `vc unmute <@user|id|all>` — Server VC mute/unmute\n• `vc deafen <@user|id>` / `vc undeafen <@user|id>` — Server VC deafen/undeafen\n• `vc kick <@user|id>` — Disconnect a member from voice\n• `vc move <@user|id|all> <vcId|name>` — Move member(s) to another VC\n• `vc status [vcId] <text|clear>` — Set or clear the live VC status subtitle\n• `vc sound [vcId] <name|list>` — Play a server Soundboard sound in VC (zero FFmpeg)\n• `vc list` — List all voice channels with member counts & IDs",
       "usage": "<+|-|name|limit|bitrate|lock|unlock|mute|unmute|deafen|undeafen|kick|move|temp|list> ...",
       "normalizedUsage": "<+|-|name|limit|bitrate|lock|unlock|mute|unmute|deafen|undeafen|kick|move|temp|list> ...",
@@ -4859,6 +5032,156 @@ window.TWENTYFIVE_DOCS = {
       "subcommands": []
     },
     {
+      "name": "forcenick",
+      "moduleId": "moderation",
+      "moduleName": "Moderation",
+      "moduleEmoji": "🛡️",
+      "aliases": [
+        "fnick",
+        "unforcenick",
+        "ufnick"
+      ],
+      "description": "Lock a member’s nickname — if they change it back, twentyFive reverts it immediately.",
+      "details": "",
+      "usage": "<@user> <nickname|off>",
+      "normalizedUsage": "<<member>> <nickname|off>",
+      "examples": [
+        "forcenick @User Behave",
+        "forcenick @User off"
+      ],
+      "permissions": [
+        "Manage Nicknames"
+      ],
+      "isStaff": true,
+      "botPermissions": [
+        "Manage Nicknames"
+      ],
+      "cooldown": 3,
+      "hasSlash": false,
+      "userInstall": false,
+      "interactive": false,
+      "subcommands": []
+    },
+    {
+      "name": "hardban",
+      "moduleId": "moderation",
+      "moduleName": "Moderation",
+      "moduleEmoji": "🛡️",
+      "aliases": [
+        "hban",
+        "unhardban",
+        "uhban"
+      ],
+      "description": "Owner-only permanent ban that auto-rebans if another moderator unbans the user.",
+      "details": "",
+      "usage": "<@user|userId|list> [reason]",
+      "normalizedUsage": "<<member>|userId|list> [reason]",
+      "examples": [
+        "hardban @User Raid leader",
+        "unhardban 123456789012345678",
+        "hardban list"
+      ],
+      "permissions": [
+        "Ban Members"
+      ],
+      "isStaff": true,
+      "botPermissions": [
+        "Ban Members"
+      ],
+      "cooldown": 3,
+      "hasSlash": false,
+      "userInstall": false,
+      "interactive": false,
+      "subcommands": []
+    },
+    {
+      "name": "imute",
+      "moduleId": "moderation",
+      "moduleName": "Moderation",
+      "moduleEmoji": "🛡️",
+      "aliases": [
+        "imagemute",
+        "iunmute",
+        "rmute",
+        "reactmute",
+        "runmute"
+      ],
+      "description": "Granularly strip a member’s image/embed permissions (`imute`) or reaction permissions (`rmute`).",
+      "details": "• `imute <@user> [reason]` / `iunmute <@user>` — Deny/restore `AttachFiles` & `EmbedLinks`\n• `rmute <@user> [reason]` / `runmute <@user>` — Deny/restore `AddReactions` & `UseExternalEmojis`",
+      "usage": "<@user> [reason]",
+      "normalizedUsage": "<<member>> [reason]",
+      "examples": [
+        "imute @User Spamming GIFs",
+        "iunmute @User",
+        "rmute @User Reaction spam"
+      ],
+      "permissions": [
+        "Manage Roles",
+        "Moderate Members"
+      ],
+      "isStaff": true,
+      "botPermissions": [
+        "Manage Channels",
+        "Manage Roles"
+      ],
+      "cooldown": 3,
+      "hasSlash": false,
+      "userInstall": false,
+      "interactive": false,
+      "subcommands": []
+    },
+    {
+      "name": "jail",
+      "moduleId": "moderation",
+      "moduleName": "Moderation",
+      "moduleEmoji": "🛡️",
+      "aliases": [
+        "j",
+        "unjail",
+        "uj"
+      ],
+      "description": "Isolate members in a Jail channel (with optional private 1-on-1 thread cells) and restore roles on release.",
+      "details": "• `jail setup [#channel] [cells on|off]` — Create/configure `@Jailed` role, `#jail` channel & private cells\n• `jail <@user> [reason]` — Strip roles, assign `@Jailed`, open private cell thread if enabled\n• `unjail <@user> [reason]` / `jail release <@user>` — Restore original roles & close cell thread\n• `jail list` — Show currently jailed members",
+      "usage": "<setup|@user|release|list> [reason]",
+      "normalizedUsage": "<setup|<member>|release|list> [reason]",
+      "examples": [
+        "jail setup",
+        "jail @User Cooling off",
+        "unjail @User"
+      ],
+      "permissions": [
+        "Manage Roles",
+        "Moderate Members"
+      ],
+      "isStaff": true,
+      "botPermissions": [
+        "Manage Channels",
+        "Manage Roles"
+      ],
+      "cooldown": 3,
+      "hasSlash": false,
+      "userInstall": false,
+      "interactive": false,
+      "subcommands": [
+        {
+          "name": "setup",
+          "aliases": [],
+          "usage": "[#channel] [cells on|off]",
+          "description": "Create/configure `@Jailed` role, `#jail` channel & private cells",
+          "permissions": null,
+          "example": "jail setup [#channel] [cells on|off]"
+        },
+        {
+          "name": "list",
+          "aliases": [],
+          "usage": "",
+          "description": "Show currently jailed members",
+          "permissions": null,
+          "example": "jail list"
+        }
+      ]
+    },
+    {
       "name": "kick",
       "moduleId": "moderation",
       "moduleName": "Moderation",
@@ -4924,13 +5247,14 @@ window.TWENTYFIVE_DOCS = {
         "msetup",
         "mcfg"
       ],
-      "description": "Configure Moderation Log, Reports channel, timeouts, and escalation.",
-      "details": "",
-      "usage": "[setup]",
-      "normalizedUsage": "[setup]",
+      "description": "Configure Moderation Log, custom invoke scripts, and Bleed-style moderation tools.",
+      "details": "• `mod setup` — Open the interactive Moderation setup wizard\n• `mod invoke <action> <channel|dm|view|reset> [script]` — Custom Bleed `$v` punishment templates\n• `mod jail|unjail|imute|rmute|hardban|forcenick ...` — Quick access to advanced moderation actions",
+      "usage": "[setup | invoke <action> <channel|dm|view|reset> [script] | jail | unjail | imute | rmute | hardban | forcenick]",
+      "normalizedUsage": "[setup | invoke <action> <channel|dm|view|reset> [script] | jail | unjail | imute | rmute | hardban | forcenick]",
       "examples": [
         "mod setup",
-        "msetup"
+        "mod invoke ban channel {title: Banned}$v{description: {user.tag} was banned for {reason}}",
+        "mod invoke warn dm You received a warning in **{server}** for: {reason}"
       ],
       "permissions": [
         "Manage Guild"
@@ -4941,7 +5265,32 @@ window.TWENTYFIVE_DOCS = {
       "hasSlash": true,
       "userInstall": false,
       "interactive": false,
-      "subcommands": []
+      "subcommands": [
+        {
+          "name": "setup",
+          "aliases": [],
+          "usage": "",
+          "description": "Open the interactive Moderation setup wizard",
+          "permissions": null,
+          "example": "mod setup"
+        },
+        {
+          "name": "invoke",
+          "aliases": [],
+          "usage": "<action> <channel|dm|view|reset> [script]",
+          "description": "Custom Bleed `$v` punishment templates",
+          "permissions": null,
+          "example": "mod invoke <action> <channel|dm|view|reset> [script]"
+        },
+        {
+          "name": "jail|unjail|imute|rmute|hardban|forcenick",
+          "aliases": [],
+          "usage": "...",
+          "description": "Quick access to advanced moderation actions",
+          "permissions": null,
+          "example": "mod jail|unjail|imute|rmute|hardban|forcenick ..."
+        }
+      ]
     },
     {
       "name": "mute",
