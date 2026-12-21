@@ -9,15 +9,15 @@ window.TWENTYFIVE_DOCS = {
     "docsUrl": "https://jerated.github.io/twentyFive-docs",
     "inviteUrl": "https://discord.com/oauth2/authorize?client_id=484480272281239554&permissions=8&scope=bot%20applications.commands",
     "voteUrl": "https://top.gg/bot/484480272281239554/vote",
-    "generatedAt": "2026-12-20"
+    "generatedAt": "2026-12-21"
   },
   "stats": {
     "modules": 17,
-    "commands": 103,
-    "slashCommands": 103,
-    "contextMenus": 9,
-    "userInstallApps": 16,
-    "subcommandTotal": 210
+    "commands": 104,
+    "slashCommands": 99,
+    "contextMenus": 7,
+    "userInstallApps": 20,
+    "subcommandTotal": 213
   },
   "modules": [
     {
@@ -32,7 +32,7 @@ window.TWENTYFIVE_DOCS = {
         "Bleed-style Fake Permissions (`fakeperm`) powered by our 6-tier permission hierarchy",
         "Top.gg voting hub (`vote`) with streak crates and 12h 1.25x XP Boost tracking"
       ],
-      "commandCount": 11,
+      "commandCount": 12,
       "locked": true,
       "sampleCommands": [
         "alias",
@@ -849,6 +849,37 @@ window.TWENTYFIVE_DOCS = {
       "subcommands": []
     },
     {
+      "name": "setup",
+      "moduleId": "core",
+      "moduleName": "Core",
+      "moduleEmoji": "⚙️",
+      "aliases": [
+        "quickstart",
+        "wizard",
+        "onboard"
+      ],
+      "description": "1-click server setup wizard: configure Arcade, Security (10/10 AutoMod), or the Full Suite in seconds.",
+      "details": "",
+      "usage": "[arcade | security | full]",
+      "normalizedUsage": "[arcade | security | full]",
+      "examples": [
+        "setup",
+        "setup arcade",
+        "setup security",
+        "setup full"
+      ],
+      "permissions": [
+        "Manage Guild"
+      ],
+      "isStaff": true,
+      "botPermissions": [],
+      "cooldown": 5,
+      "hasSlash": true,
+      "userInstall": false,
+      "interactive": true,
+      "subcommands": []
+    },
+    {
       "name": "undo",
       "moduleId": "core",
       "moduleName": "Core",
@@ -901,12 +932,13 @@ window.TWENTYFIVE_DOCS = {
       "aliases": [
         "topgg"
       ],
-      "description": "Vote for twentyFive on Top.gg to claim +500 Chips, 12h 1.25× XP Boost & 7-day Streak Crates.",
+      "description": "Vote for twentyFive on Top.gg to claim +500 Chips, 12h 1.25× XP Boost, Streak Crates & reminders.",
       "details": "",
-      "usage": "",
-      "normalizedUsage": "",
+      "usage": "[remind | test]",
+      "normalizedUsage": "[remind | test]",
       "examples": [
-        "vote"
+        "vote",
+        "vote remind"
       ],
       "permissions": [
         "Everyone"
@@ -915,8 +947,8 @@ window.TWENTYFIVE_DOCS = {
       "botPermissions": [],
       "cooldown": 5,
       "hasSlash": true,
-      "userInstall": false,
-      "interactive": false,
+      "userInstall": true,
+      "interactive": true,
       "subcommands": []
     },
     {
@@ -1038,17 +1070,16 @@ window.TWENTYFIVE_DOCS = {
         "play"
       ],
       "description": "Play 25 interactive Discord games, earn Arcade Chips, or view rankings.",
-      "details": "Game Arcade (25 Games):\n• `g` — Open the interactive Game Launcher dropdown & quick buttons\n• `g <game> [stake]` — Casino (`crash`, `chicken`, `plinko`, `limbo`, `apple`, `mines`, `roulette`, `horse`, `dice`, `wheel`, `slots`, `bj`, `hl`)\n• `g <game> [@user]` — Board/Party/Puzzle (`uno`, `turing`, `spy`, `bomb`, `trivia`, `c4`, `ttt`, `bs`, `2048`, `ms`, `mem`, `rps`)\n• `g daily` · `g vault` · `g race` · `g duel @user [stake]` · `g rain <amt>` · `g give @user <amt>` · `g stats` · `g lb [chips]` · `g autopull [on|off]`",
-      "usage": "[game|daily|vault|race|duel|rain|give|stats|lb|autopull] [@user|stake]",
-      "normalizedUsage": "[game|daily|vault|race|duel|rain|give|stats|lb|autopull] [<member>|stake]",
+      "details": "Game Arcade (25 Games):\n• `g` — Open the interactive Game Launcher dropdown & quick buttons\n• `g <game> [stake]` — Casino (`crash`, `chicken`, `plinko`, `limbo`, `apple`, `mines`, `roulette`, `horse`, `dice`, `wheel`, `slots`, `bj`, `hl`)\n• `g <game> [@user]` — Board/Party/Puzzle (`uno`, `turing`, `spy`, `bomb`, `trivia`, `c4`, `ttt`, `bs`, `2048`, `ms`, `mem`, `rps`)\n• `g daily` · `g pass` · `g quests` · `g bigwins [global|channel]` · `g vault` · `g race` · `g duel @user [stake]` · `g rain <amt>` · `g give @user <amt>` · `g stats` · `g lb [chips]` · `g autopull [on|off]`",
+      "usage": "[game|daily|pass|quests|bigwins|vault|race|duel|rain|give|stats|lb|autopull] [@user|stake]",
+      "normalizedUsage": "[game|daily|pass|quests|bigwins|vault|race|duel|rain|give|stats|lb|autopull] [<member>|stake]",
       "examples": [
         "g",
         "g crash 500",
-        "g roulette 500",
-        "g plinko 100",
-        "g duel @user 500",
-        "g daily",
-        "g autopull on"
+        "g crash crew 250",
+        "g pass",
+        "g bigwins",
+        "g daily"
       ],
       "permissions": [
         "Everyone"
@@ -1057,7 +1088,7 @@ window.TWENTYFIVE_DOCS = {
       "botPermissions": [],
       "cooldown": 3,
       "hasSlash": true,
-      "userInstall": false,
+      "userInstall": true,
       "interactive": true,
       "subcommands": [
         {
@@ -1265,7 +1296,7 @@ window.TWENTYFIVE_DOCS = {
       "botPermissions": [],
       "cooldown": 3,
       "hasSlash": true,
-      "userInstall": false,
+      "userInstall": true,
       "interactive": true,
       "subcommands": [
         {
@@ -1297,11 +1328,12 @@ window.TWENTYFIVE_DOCS = {
         "syndicate"
       ],
       "description": "Form a server Crew with a custom [TAG] shown on your Profile & Rank cards, shared bank & Crew leaderboard.",
-      "details": "• `crew [@user|TAG]` — View your Crew (or another member's / tag's Crew)\n• `crew create <TAG> <Name>` — Found a Crew (2–4 letter tag · **2,500** chips)\n• `crew invite @user` — Invite a member (Accept/Decline button · max 10 members)\n• `crew deposit <amount>` — Contribute Arcade Chips to the Crew Bank\n• `crew withdraw <amount>` — Withdraw from the Crew Bank (owner only)\n• `crew leave` / `crew kick @user` / `crew disband` — Manage membership\n• `crew lb` — Server Crew Leaderboard",
-      "usage": "[info | create <TAG> <Name> | invite @user | deposit <amt> | withdraw <amt> | leave | kick @user | disband | lb]",
-      "normalizedUsage": "[info | create <TAG> <Name> | invite <member> | deposit <amt> | withdraw <amt> | leave | kick <member> | disband | lb]",
+      "details": "• `crew [@user|TAG]` — View your Crew (or another member's / tag's Crew)\n• `crew create <TAG> <Name>` — Found a Crew (2–4 letter tag · **2,500** chips)\n• `crew invite @user` — Invite a member (Accept/Decline button · max 10 members)\n• `crew deposit <amount>` — Contribute Arcade Chips to the Crew Bank\n• `crew withdraw <amount>` — Withdraw from the Crew Bank (owner only)\n• `crew leave` / `crew kick @user` / `crew disband` — Manage membership\n• `crew lb` — Server Crew Leaderboard\n• `crew war` — Weekly Crew Wars Scoreboard & reigning champion",
+      "usage": "[info | war | create <TAG> <Name> | invite @user | deposit <amt> | withdraw <amt> | leave | kick @user | disband | lb]",
+      "normalizedUsage": "[info | war | create <TAG> <Name> | invite <member> | deposit <amt> | withdraw <amt> | leave | kick <member> | disband | lb]",
       "examples": [
         "crew",
+        "crew war",
         "crew create APEX Apex Syndicate",
         "crew invite @user",
         "crew deposit 1k",
@@ -1356,6 +1388,14 @@ window.TWENTYFIVE_DOCS = {
           "description": "Server Crew Leaderboard",
           "permissions": null,
           "example": "crew lb"
+        },
+        {
+          "name": "war",
+          "aliases": [],
+          "usage": "",
+          "description": "Weekly Crew Wars Scoreboard & reigning champion",
+          "permissions": null,
+          "example": "crew war"
         }
       ]
     },
@@ -1371,13 +1411,14 @@ window.TWENTYFIVE_DOCS = {
         "ranklb"
       ],
       "description": "View Server/Global XP leaderboards and configure server-level role rewards & XP settings.",
-      "details": "• `levels lb [server|global]` — View the top 10 XP leaderboard\n• `levels status` — View leveling config, anti-abuse limits & server-level role rewards\n• `levels channel <#ch|here|off>` — Set where level-up cards are posted\n• `levels multiplier <1-3>` — Set **Server XP** multiplier (never affects Global XP)\n• `levels ignore [#ch]` — Toggle chat XP ignoring in a channel\n• `levels reward add <serverLvl> <@role>` — Assign a safe role at a Server Level\n• `levels reward remove <serverLvl>` — Remove a role reward\n• `levels reward list` — List configured server-level role rewards\n• `levels reward mode <stack|replace>` — Keep all roles (`stack`) or highest only (`replace`)\n• `levels reward toggle` — Enable/disable automatic server-level role rewards\n• `levels reward sync` — Retroactively sync server-level roles for cached members",
-      "usage": "[lb|status|channel|multiplier|ignore|reward] ...",
-      "normalizedUsage": "[lb|status|channel|multiplier|ignore|reward] ...",
+      "details": "• `levels lb [server|global]` — View the top 10 XP leaderboard\n• `levels status` — View leveling config, anti-abuse limits & server-level role rewards\n• `levels channel <#ch|here|off>` — Set where level-up messages are posted\n• `levels cards <on|off|toggle>` — Toggle PNG level-up cards (disable for clean text-only pings)\n• `levels multiplier <1-3>` — Set **Server XP** multiplier (never affects Global XP)\n• `levels ignore [#ch]` — Toggle chat XP ignoring in a channel\n• `levels reward add <serverLvl> <@role>` — Assign a safe role at a Server Level\n• `levels reward remove <serverLvl>` — Remove a role reward\n• `levels reward list` — List configured server-level role rewards\n• `levels reward mode <stack|replace>` — Keep all roles (`stack`) or highest only (`replace`)\n• `levels reward toggle` — Enable/disable automatic server-level role rewards\n• `levels reward sync` — Retroactively sync server-level roles for cached members",
+      "usage": "[lb|status|channel|cards|multiplier|ignore|reward] ...",
+      "normalizedUsage": "[lb|status|channel|cards|multiplier|ignore|reward] ...",
       "examples": [
         "levels lb",
         "levels lb global",
         "levels channel #level-ups",
+        "levels cards off",
         "levels multiplier 1.5",
         "levels reward add 5 @Regular",
         "levels reward mode replace",
@@ -1413,9 +1454,17 @@ window.TWENTYFIVE_DOCS = {
           "name": "channel",
           "aliases": [],
           "usage": "<#ch|here|off>",
-          "description": "Set where level-up cards are posted",
+          "description": "Set where level-up messages are posted",
           "permissions": null,
           "example": "levels channel <#ch|here|off>"
+        },
+        {
+          "name": "cards",
+          "aliases": [],
+          "usage": "<on|off|toggle>",
+          "description": "Toggle PNG level-up cards (disable for clean text-only pings)",
+          "permissions": null,
+          "example": "levels cards <on|off|toggle>"
         },
         {
           "name": "multiplier",
@@ -1510,7 +1559,7 @@ window.TWENTYFIVE_DOCS = {
       "botPermissions": [],
       "cooldown": 3,
       "hasSlash": true,
-      "userInstall": false,
+      "userInstall": true,
       "interactive": true,
       "subcommands": [
         {
@@ -1564,7 +1613,7 @@ window.TWENTYFIVE_DOCS = {
       "botPermissions": [],
       "cooldown": 3,
       "hasSlash": true,
-      "userInstall": false,
+      "userInstall": true,
       "interactive": false,
       "subcommands": []
     },
@@ -2569,7 +2618,7 @@ window.TWENTYFIVE_DOCS = {
       "isStaff": false,
       "botPermissions": [],
       "cooldown": 4,
-      "hasSlash": true,
+      "hasSlash": false,
       "userInstall": false,
       "interactive": false,
       "subcommands": []
@@ -4307,7 +4356,7 @@ window.TWENTYFIVE_DOCS = {
         "Manage Guild Expressions"
       ],
       "cooldown": 4,
-      "hasSlash": true,
+      "hasSlash": false,
       "userInstall": false,
       "interactive": false,
       "subcommands": []
@@ -4336,7 +4385,7 @@ window.TWENTYFIVE_DOCS = {
       "isStaff": true,
       "botPermissions": [],
       "cooldown": 3,
-      "hasSlash": true,
+      "hasSlash": false,
       "userInstall": false,
       "interactive": false,
       "subcommands": [
@@ -4551,10 +4600,10 @@ window.TWENTYFIVE_DOCS = {
       "aliases": [
         "am"
       ],
-      "description": "Configure the 11-filter AutoMod & Anti-Raid shield (setup, status, toggle, preset, badword, whitelist, strikes, config).",
-      "details": "Full AutoMod & Anti-Raid suite:\n• `am setup` — Open interactive multi-select AutoMod wizard\n• `am status` — View all 11 filters, thresholds, badwords & exemptions\n• `am toggle <filter|all> <on|off>` — Toggle filter(s)\n• `am preset <chill|standard|strict>` — Apply a security preset\n• `am badword <+|-> <word1> [word2 ...] | list` — Manage blocked words\n• `am regex <+|-> <pattern> | list` — Manage custom regex filters\n• `am whitelist <+|-> <@role|#ch|domain> | list` — Manage exemptions\n• `am strikes <@user|id> [reset]` — View or reset AutoMod strikes\n• `am antinuke <on|off|status|threshold <4-20>|wl +|- <@user|@role>>` — Real-time Anti-Nuke Kill Switch\n• `am sync [clear]` — Sync badwords/regex/mentions into Discord Native 0ms AutoMod\n• `am config <key> <value>` — Tune thresholds (spamMaxMsgs, maxMentions, capsPercent, raidJoinCount, raidAction, newAccountHours, newAccountAction)",
-      "usage": "<setup|status|toggle|preset|badword|whitelist|strikes|config> ...",
-      "normalizedUsage": "<setup|status|toggle|preset|badword|whitelist|strikes|config> ...",
+      "description": "Configure the 14-filter AutoMod, Discord Native AutoMod & Anti-Raid shield (setup, status, toggle, preset, badword, whitelist, strikes, sync, badge, config).",
+      "details": "Full AutoMod & Anti-Raid suite:\n• `am setup` — Open interactive multi-select AutoMod wizard\n• `am status` — View all 14 filters, thresholds, badwords, native rules & exemptions\n• `am toggle <filter|all> <on|off>` — Toggle filter(s)\n• `am preset <chill|standard|strict>` — Apply a security preset\n• `am badword <+|-> <word1> [word2 ...] | list` — Manage blocked words\n• `am regex <+|-> <pattern> | list` — Manage custom regex filters\n• `am whitelist <+|-> <@role|#ch|domain> | list` — Manage exemptions\n• `am strikes <@user|id> [reset]` — View or reset AutoMod strikes\n• `am antinuke <on|off|status|threshold <4-20>|wl +|- <@user|@role>>` — Real-time Anti-Nuke Kill Switch\n• `am sync [clear|auto <on|off>|all]` — Sync up to 10/10 Discord Native 0ms AutoMod rules\n• `am badge` — View active Discord Native AutoMod rules & Uses AutoMod badge progress\n• `am config <key> <value>` — Tune thresholds (spamMaxMsgs, maxMentions, capsPercent, raidJoinCount, raidAction, newAccountHours, newAccountAction)",
+      "usage": "<setup|status|toggle|preset|badword|whitelist|strikes|sync|badge|config> ...",
+      "normalizedUsage": "<setup|status|toggle|preset|badword|whitelist|strikes|sync|badge|config> ...",
       "examples": [
         "am setup",
         "am preset strict",
@@ -4584,7 +4633,7 @@ window.TWENTYFIVE_DOCS = {
           "name": "status",
           "aliases": [],
           "usage": "",
-          "description": "View all 11 filters, thresholds, badwords & exemptions",
+          "description": "View all 14 filters, thresholds, badwords, native rules & exemptions",
           "permissions": null,
           "example": "am status"
         },
@@ -4647,10 +4696,18 @@ window.TWENTYFIVE_DOCS = {
         {
           "name": "sync",
           "aliases": [],
-          "usage": "[clear]",
-          "description": "Sync badwords/regex/mentions into Discord Native 0ms AutoMod",
+          "usage": "[clear|auto <on|off>|all]",
+          "description": "Sync up to 10/10 Discord Native 0ms AutoMod rules",
           "permissions": null,
-          "example": "am sync [clear]"
+          "example": "am sync [clear|auto <on|off>|all]"
+        },
+        {
+          "name": "badge",
+          "aliases": [],
+          "usage": "",
+          "description": "View active Discord Native AutoMod rules & Uses AutoMod badge progress",
+          "permissions": null,
+          "example": "am badge"
         },
         {
           "name": "config",
@@ -4852,7 +4909,7 @@ window.TWENTYFIVE_DOCS = {
         "Manage Channels"
       ],
       "cooldown": 3,
-      "hasSlash": true,
+      "hasSlash": false,
       "userInstall": false,
       "interactive": false,
       "subcommands": []
@@ -5112,7 +5169,7 @@ window.TWENTYFIVE_DOCS = {
         "Manage Channels"
       ],
       "cooldown": 3,
-      "hasSlash": true,
+      "hasSlash": false,
       "userInstall": false,
       "interactive": false,
       "subcommands": []
@@ -5218,13 +5275,6 @@ window.TWENTYFIVE_DOCS = {
       "description": "Extract and add custom emojis or images from any message straight into your server."
     },
     {
-      "name": "Report Message",
-      "type": "Message",
-      "userInstall": false,
-      "moduleId": "moderation",
-      "description": "Privately report a message to server staff via an interactive modal."
-    },
-    {
       "name": "Quick Mod",
       "type": "Message",
       "userInstall": false,
@@ -5237,13 +5287,6 @@ window.TWENTYFIVE_DOCS = {
       "userInstall": true,
       "moduleId": "utility",
       "description": "Forward or save any message directly to your DMs (works everywhere via User Install)."
-    },
-    {
-      "name": "Extract Assets",
-      "type": "Message",
-      "userInstall": true,
-      "moduleId": "utility",
-      "description": "List downloadable links for emojis, stickers, and media in any message (User Install)."
     },
     {
       "name": "TL;DR",
